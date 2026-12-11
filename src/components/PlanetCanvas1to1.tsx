@@ -4,9 +4,6 @@ import {
   Home,
   Loader2,
   Play,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
   Umbrella,
   Wand2,
 } from 'lucide-react';
@@ -100,44 +97,40 @@ export const PlanetCanvas1to1: React.FC<PlanetCanvas1to1Props> = ({
 
   return (
     <div className="relative flex flex-col w-full h-full">
-      {/* Clean Top Overlay Strip: Master Planet Title + Build All CTA */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/85 border-b border-slate-800/80">
+      {/* Minimal Top Context Bar: Master World Title + Primary Action */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-[#0e0e11] border-b border-white/[0.07]">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs sm:text-sm font-extrabold text-slate-100 truncate">
+            <span className="text-xs font-semibold tracking-tight text-zinc-100 truncate">
               {masterPlan.name}
             </span>
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 shrink-0">
-              {builtCount}/{masterPlan.districts.length} Ready
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.06] text-zinc-300 border border-white/[0.08] shrink-0">
+              {builtCount}/{masterPlan.districts.length} ready
             </span>
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 shrink-0 inline-flex items-center gap-1">
-              <Home className="w-2.5 h-2.5" />
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.06] text-zinc-300 border border-white/[0.08] shrink-0 inline-flex items-center gap-1">
+              <Home className="w-2.5 h-2.5 text-zinc-400" />
               {planetReport.totalNeighborHouses}/{planetReport.maxNeighborHouses}
             </span>
             <button
               type="button"
               onClick={onOpenPlanetAudit}
-              className={`font-mono text-[10px] px-2 py-0.5 rounded-full border shrink-0 inline-flex items-center gap-1 cursor-pointer transition ${
-                planetReport.hasPlanetErrors
-                  ? 'bg-red-500/15 text-red-300 border-red-500/40 hover:bg-red-500/25'
-                  : 'bg-sky-500/15 text-sky-300 border-sky-400/35 hover:bg-sky-500/25'
-              }`}
+              className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 border border-white/[0.08] shrink-0 inline-flex items-center gap-1.5 cursor-pointer transition"
               title="Open Planet-Wide Uniqueness, Neighbor & Seam Audit"
             >
-              {planetReport.hasPlanetErrors ? (
-                <ShieldAlert className="w-2.5 h-2.5" />
-              ) : (
-                <ShieldCheck className="w-2.5 h-2.5" />
-              )}
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  planetReport.hasPlanetErrors ? 'bg-rose-400' : 'bg-emerald-400'
+                }`}
+              />
               Audit {planetReport.planetScore}
             </button>
           </div>
-          <p className="text-[11px] text-slate-400 truncate mt-0.5">{masterPlan.tagline}</p>
+          <p className="text-[11px] text-zinc-500 truncate mt-0.5">{masterPlan.tagline}</p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           {batchProgress ? (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/50 text-xs font-semibold text-sky-200">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.08] border border-white/[0.12] text-xs font-medium text-zinc-200">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               <span>
                 Building {batchProgress.current}/{batchProgress.total}: {batchProgress.label}
@@ -148,16 +141,16 @@ export const PlanetCanvas1to1: React.FC<PlanetCanvas1to1Props> = ({
               type="button"
               disabled={Boolean(generatingDistrictId)}
               onClick={onGenerateAllRemaining}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20 disabled:opacity-50 transition cursor-pointer"
-              title="Automatically generate all remaining districts using your Master Planet prompt—no re-typing!"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-zinc-200 text-zinc-950 disabled:opacity-45 transition cursor-pointer"
+              title="Automatically generate all remaining districts using your Master Planet prompt"
             >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              Build All Remaining ({remainingCount})
+              <Play className="w-3 h-3 fill-current" />
+              Build remaining ({remainingCount})
             </button>
           ) : (
-            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              Entire Planet Built
+            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/[0.06] text-zinc-300 border border-white/[0.08]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              All districts built
             </span>
           )}
         </div>
@@ -404,29 +397,29 @@ export const PlanetCanvas1to1: React.FC<PlanetCanvas1to1Props> = ({
                   height={box.h - 16}
                 >
                   <div className="w-full h-full flex flex-col items-center justify-center text-center p-1 pointer-events-none">
-                    <div className="rounded-xl bg-slate-950/82 border border-slate-700/80 px-2.5 py-1.5 shadow-lg max-w-full backdrop-blur-sm">
-                      <div className="text-[11px] font-extrabold text-slate-100 leading-tight truncate max-w-[116px]">
+                    <div className="rounded-lg bg-[#111113]/88 border border-white/[0.12] px-2.5 py-1.5 shadow-lg max-w-full backdrop-blur-md">
+                      <div className="text-[11px] font-semibold text-zinc-100 leading-tight truncate max-w-[116px]">
                         {dist.name}
                       </div>
                       <div className="flex items-center justify-center gap-1.5 mt-1">
                         {isBusy ? (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold text-sky-300">
+                          <span className="inline-flex items-center gap-1 text-[9px] font-mono font-medium text-zinc-300">
                             <Loader2 className="w-2.5 h-2.5 animate-spin" />
                             Building…
                           </span>
                         ) : isReady ? (
-                          <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-emerald-300">
+                          <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-medium text-emerald-300">
                             <CheckCircle2 className="w-2.5 h-2.5" />
                             Open 3D/2D
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-sky-300">
+                          <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-medium text-zinc-300">
                             <Wand2 className="w-2.5 h-2.5" />
                             Generate
                           </span>
                         )}
                         {dist.assignedNeighbors > 0 && (
-                          <span className="inline-flex items-center gap-0.5 text-[9px] font-mono text-amber-300">
+                          <span className="inline-flex items-center gap-0.5 text-[9px] font-mono text-zinc-400">
                             <Home className="w-2.5 h-2.5" />
                             {dist.assignedNeighbors}
                           </span>
@@ -444,34 +437,31 @@ export const PlanetCanvas1to1: React.FC<PlanetCanvas1to1Props> = ({
         </svg>
 
         {/* Bottom Contextual Status Bar */}
-        <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-slate-950/90 border border-slate-700/70 px-3.5 py-2 text-xs backdrop-blur flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        <div className="absolute bottom-3 left-3 right-3 rounded-lg bg-[#0e0e11]/92 border border-white/[0.09] px-3 py-1.5 text-xs backdrop-blur-xl flex flex-wrap items-center justify-between gap-2 shadow-lg">
           {hoveredDistrict ? (
-            <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               <span
-                className="w-2.5 h-2.5 rounded-full shrink-0"
+                className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: hoveredDistrict.accentHex }}
               />
-              <span className="font-bold text-slate-100">{hoveredDistrict.name}</span>
-              <span className="text-slate-400 truncate max-w-md">{hoveredDistrict.summary}</span>
+              <span className="font-medium text-zinc-100">{hoveredDistrict.name}</span>
+              <span className="text-zinc-400 truncate max-w-md">{hoveredDistrict.summary}</span>
             </div>
           ) : hoveredChunk ? (
-            <div className="flex items-center gap-2 text-slate-300">
-              <span className="font-mono text-sky-300 font-semibold">
+            <div className="flex items-center gap-2 text-zinc-300">
+              <span className="font-mono text-zinc-100 font-medium">
                 Chunk ({hoveredChunk.cx}, {hoveredChunk.cy})
               </span>
-              <span className="text-slate-400">
+              <span className="text-zinc-400">
                 {hoveredChunk.cy === 0 ? '16×8 Top Half-Row' : '16×16 Box'} ·{' '}
                 {isWorldBeachChunk(hoveredChunk.cx, hoveredChunk.cy)
-                  ? 'Beach Edge (Items Only — No Cliff/Water Sculpting)'
-                  : 'Inland Terrain (Full Terraforming)'}
+                  ? 'Beach edge (items only)'
+                  : 'Inland terrain'}
               </span>
             </div>
           ) : (
-            <div className="flex items-center gap-2 text-slate-300">
-              <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              <span>
-                Click any <strong className="text-emerald-300">Ready</strong> district to open its 3D/2D blueprint, or click any <strong className="text-sky-300">Generate</strong> district to build it automatically from your Master Prompt.
-              </span>
+            <div className="text-[11px] text-zinc-400">
+              Select a ready district to open its 3D/2D view, or click any dashed sector to generate it from your master plan.
             </div>
           )}
         </div>

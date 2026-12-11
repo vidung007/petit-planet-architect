@@ -10,7 +10,6 @@ import {
   Layers,
   Lightbulb,
   Loader2,
-  Sparkles,
   Upload,
   Wand2,
   X,
@@ -294,53 +293,57 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Clean Top Sub-Switch: Prompt | Steal Build | Pro Library */}
-      <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-900/90 p-1 border border-slate-800">
+      {/* Clean 3-Mode Segmented Control: Prompt | Reference | Playbook */}
+      <div className="grid grid-cols-3 gap-1 rounded-lg bg-[#161619] p-1 border border-white/[0.07]">
         <button
           type="button"
           onClick={() => setStudioMode('prompt')}
-          className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+          className={`flex items-center justify-center gap-1.5 py-1.5 px-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
             studioMode === 'prompt'
-              ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-[#26262b] text-white shadow-sm'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <Wand2 className="w-3.5 h-3.5 shrink-0" />
-          Prompt
+          Generate
         </button>
         <button
           type="button"
           onClick={() => setStudioMode('steal')}
-          className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+          className={`flex items-center justify-center gap-1.5 py-1.5 px-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
             studioMode === 'steal'
-              ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-[#26262b] text-white shadow-sm'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <Film className="w-3.5 h-3.5 shrink-0" />
-          Steal Build
+          Reference
         </button>
         <button
           type="button"
           onClick={() => setStudioMode('library')}
-          className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+          className={`flex items-center justify-center gap-1.5 py-1.5 px-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
             studioMode === 'library'
-              ? 'bg-amber-500/20 text-amber-200 border border-amber-400/45'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-[#26262b] text-white shadow-sm'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <Lightbulb className="w-3.5 h-3.5 shrink-0" />
-          Pro Library ({activeTricksCount})
+          Playbook
+          <span className="font-mono text-[10px] text-zinc-400">{activeTricksCount}</span>
         </button>
       </div>
 
       {!hasAnyKey && (
-        <div className="rounded-xl border border-amber-500/35 bg-amber-950/20 px-3 py-2 flex items-center justify-between gap-2 text-xs">
-          <span className="text-amber-200">Add a Gemini or Claude key to run live AI</span>
+        <div className="rounded-lg border border-white/[0.09] bg-[#141417] px-3 py-2 flex items-center justify-between gap-2 text-xs">
+          <span className="text-zinc-300 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+            Add a Gemini or Claude key for live AI
+          </span>
           <button
             type="button"
             onClick={onOpenSettings}
-            className="font-bold text-sky-300 hover:text-sky-200 underline shrink-0 cursor-pointer"
+            className="font-medium text-white hover:underline shrink-0 cursor-pointer"
           >
             Settings
           </button>
@@ -375,87 +378,87 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
           onPlanGenerated={onDistrictPlanGenerated}
         />
       ) : (
-        <div className="space-y-3.5">
-          {/* Scope Selector: Entire Planet (1 Prompt) vs Current District */}
+        <div className="space-y-4">
+          {/* Scope Selector: Entire Planet vs Active District */}
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setDesignScope('entire_planet')}
-              className={`text-left rounded-xl border p-2.5 transition cursor-pointer ${
+              className={`text-left rounded-lg border p-2.5 transition cursor-pointer ${
                 designScope === 'entire_planet'
-                  ? 'bg-sky-500/15 border-sky-400/60 text-slate-100'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700'
+                  ? 'bg-[#18181c] border-white/25 text-white'
+                  : 'bg-[#121215] border-white/[0.07] text-zinc-400 hover:border-white/[0.14]'
               }`}
             >
-              <div className="flex items-center gap-1.5 text-xs font-bold">
-                <Globe className="w-3.5 h-3.5 text-sky-400" />
-                Entire Planet ★
+              <div className="flex items-center gap-1.5 text-xs font-medium">
+                <Globe className="w-3.5 h-3.5 text-zinc-300" />
+                Entire Planet
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">
-                1 prompt → 6 connected districts across 10×8.5
+              <div className="text-[11px] text-zinc-500 mt-0.5">
+                6 connected districts
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setDesignScope('current_district')}
-              className={`text-left rounded-xl border p-2.5 transition cursor-pointer ${
+              className={`text-left rounded-lg border p-2.5 transition cursor-pointer ${
                 designScope === 'current_district'
-                  ? 'bg-sky-500/15 border-sky-400/60 text-slate-100'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700'
+                  ? 'bg-[#18181c] border-white/25 text-white'
+                  : 'bg-[#121215] border-white/[0.07] text-zinc-400 hover:border-white/[0.14]'
               }`}
             >
-              <div className="flex items-center gap-1.5 text-xs font-bold">
-                <Layers className="w-3.5 h-3.5 text-emerald-400" />
-                Current District
+              <div className="flex items-center gap-1.5 text-xs font-medium">
+                <Layers className="w-3.5 h-3.5 text-zinc-300" />
+                Active District
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5 truncate">
-                {currentPlan.planetRegion?.label ?? 'Active 32×32 zone'}
+              <div className="text-[11px] text-zinc-500 mt-0.5 truncate">
+                {currentPlan.planetRegion?.label ?? '32×32 sector'}
               </div>
             </button>
           </div>
 
-          {/* Main Single Prompt Card */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/65 p-3.5 space-y-3">
+          {/* Prompt Composition Block (Clean flat surface, no double boxing!) */}
+          <div className="space-y-3.5">
             <div>
-              <label className="text-xs font-bold text-slate-200 block mb-1.5">
-                {designScope === 'entire_planet'
-                  ? 'Describe Your Entire Dream Planet'
-                  : 'Describe This District'}
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-medium text-zinc-300">
+                  {designScope === 'entire_planet' ? 'World brief' : 'District brief'}
+                </label>
+                <div className="flex items-center gap-1">
+                  {PLANET_IDEA_CHIPS.map((idea, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setPrompt(idea)}
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.05] hover:bg-white/[0.1] text-zinc-400 hover:text-zinc-100 transition cursor-pointer"
+                    >
+                      {idx === 0 ? 'Elden Ring' : idx === 1 ? 'Ghibli' : 'Winter'}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <textarea
-                rows={3}
+                rows={4}
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="e.g., Turn my entire planet into an Elden Ring kingdom with golden terraces, waterfalls, botanical gardens, and a lantern coastal harbor..."
-                className="w-full rounded-xl bg-slate-950/80 border border-slate-700/80 focus:border-sky-400 focus:outline-none p-2.5 text-xs text-slate-100 placeholder-slate-500 resize-none leading-relaxed"
+                placeholder="Describe your theme, mood, landforms, focal landmarks, and color palette..."
+                className="w-full rounded-lg bg-[#141417] border border-white/[0.1] focus:border-white/30 focus:outline-none p-3 text-xs text-zinc-100 placeholder-zinc-500 resize-none leading-relaxed transition"
               />
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                {PLANET_IDEA_CHIPS.map((idea, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setPrompt(idea)}
-                    className="text-[10px] px-2 py-1 rounded-md bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700/50 cursor-pointer"
-                  >
-                    {idx === 0 ? 'Elden Ring' : idx === 1 ? 'Ghibli World' : 'Winter Kingdom'}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {/* Compact Tier Pills + Neighbor Count */}
-            <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
-              <div className="grid grid-cols-3 gap-1.5">
+            {/* Progression Tier & Neighbor Count */}
+            <div className="space-y-3 pt-3 border-t border-white/[0.06]">
+              <div className="grid grid-cols-3 gap-1 rounded-lg bg-[#161619] p-1 border border-white/[0.07]">
                 {PETIT_PLANET_PACK.tiers.map((t) => (
                   <button
                     key={t.id}
                     type="button"
                     onClick={() => setTier(t.id)}
-                    className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                    className={`py-1 px-2 rounded-md text-[11px] font-medium transition cursor-pointer ${
                       tier === t.id
-                        ? 'bg-sky-500/20 border-sky-400/60 text-sky-200'
-                        : 'bg-slate-950/50 border-slate-800 text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#26262b] text-white'
+                        : 'text-zinc-500 hover:text-zinc-200'
                     }`}
                     title={t.summary}
                   >
@@ -463,170 +466,172 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                       ? 'Early'
                       : t.id === 'mid_lv14'
                         ? 'Lv. 14'
-                        : 'Endgame Lv. 23+'}
+                        : 'Endgame 23+'}
                   </button>
                 ))}
               </div>
 
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="flex items-center gap-1.5 text-slate-300">
-                  <Home className="w-3.5 h-3.5 text-amber-400" />
-                  {designScope === 'entire_planet' ? 'Total Neighbor Houses:' : 'Neighbors Here:'}
-                  <strong className="font-mono text-amber-300">{totalNeighbors}</strong>
+                <span className="flex items-center gap-1.5 text-zinc-400">
+                  <Home className="w-3.5 h-3.5 text-zinc-500" />
+                  {designScope === 'entire_planet' ? 'Neighbor houses' : 'Houses in district'}
                 </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={designScope === 'entire_planet' ? 11 : 5}
-                  value={Math.min(totalNeighbors, designScope === 'entire_planet' ? 11 : 5)}
-                  onChange={(e) => setTotalNeighbors(Number(e.target.value))}
-                  className="w-28 accent-amber-400"
-                />
+                <div className="flex items-center gap-2.5">
+                  <input
+                    type="range"
+                    min={0}
+                    max={designScope === 'entire_planet' ? 11 : 5}
+                    value={Math.min(totalNeighbors, designScope === 'entire_planet' ? 11 : 5)}
+                    onChange={(e) => setTotalNeighbors(Number(e.target.value))}
+                    className="w-24 accent-white"
+                  />
+                  <span className="font-mono text-xs text-zinc-200 w-4 text-right">
+                    {totalNeighbors}
+                  </span>
+                </div>
               </div>
 
               {designScope === 'entire_planet' && (
-                <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+                <label className="flex items-center gap-2 text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={autoBuildCenter}
                     onChange={(e) => setAutoBuildCenter(e.target.checked)}
-                    className="accent-sky-400 rounded"
+                    className="accent-white rounded"
                   />
-                  Automatically generate Central Hub 3D/2D blueprint right after planning
+                  Auto-generate central district after planning
                 </label>
               )}
 
-              {/* Active Pro Builder Library Status Strip */}
+              {/* Quiet Playbook Status Link */}
               <button
                 type="button"
                 onClick={() => setStudioMode('library')}
-                className="w-full flex items-center justify-between gap-2 rounded-lg border border-amber-400/35 bg-amber-500/10 hover:bg-amber-500/15 px-2.5 py-1.5 text-[11px] transition cursor-pointer"
+                className="w-full flex items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-[#141417] hover:border-white/[0.14] px-3 py-2 text-xs transition cursor-pointer"
               >
-                <span className="flex items-center gap-1.5 font-semibold text-amber-200">
-                  <Lightbulb className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span className="flex items-center gap-2 text-zinc-300">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      activeTricksCount > 0 ? 'bg-emerald-400' : 'bg-zinc-600'
+                    }`}
+                  />
                   {activeTricksCount > 0
-                    ? `${activeTricksCount} Pro Builder Trick${activeTricksCount === 1 ? '' : 's'} active for this build`
-                    : 'Pro Builder Library muted (0 active)'}
+                    ? `${activeTricksCount} playbook rules active`
+                    : 'Playbook muted'}
                 </span>
-                <span className="text-[10px] font-bold text-amber-300 underline shrink-0">
-                  Add / Edit
-                </span>
+                <span className="text-[11px] text-zinc-500">Manage</span>
               </button>
             </div>
 
-            {/* Primary CTA */}
+            {/* High-Contrast Monochrome Primary CTA (Vercel / Linear standard) */}
             <button
               type="button"
               disabled={busy || !prompt.trim()}
               onClick={handleRunPrimary}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 disabled:opacity-45 transition cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-zinc-950 disabled:opacity-40 transition cursor-pointer"
             >
               {busy ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   {designScope === 'entire_planet'
-                    ? 'Zoning Your 10×8.5 Planet…'
-                    : 'Generating Validated Blueprint…'}
+                    ? 'Zoning 10×8.5 planet...'
+                    : 'Generating blueprint...'}
                 </>
               ) : (
                 <>
                   {designScope === 'entire_planet' ? (
-                    <Globe className="w-4 h-4" />
+                    <Globe className="w-3.5 h-3.5" />
                   ) : (
-                    <Wand2 className="w-4 h-4" />
+                    <Wand2 className="w-3.5 h-3.5" />
                   )}
                   {designScope === 'entire_planet'
-                    ? 'Design Entire Planet (1 Prompt)'
-                    : 'Generate This District'}
+                    ? 'Plan Entire Planet'
+                    : 'Generate District'}
                 </>
               )}
             </button>
 
-            {/* Secondary Polish + Vibe Check Row */}
+            {/* Secondary Actions Row */}
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 disabled={polishing}
                 onClick={handleMasterPolish}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 disabled:opacity-50 transition cursor-pointer"
-                title="Add boulders, shrubs, house grounding skirts, decals & lighting to the current district without moving structures"
+                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] disabled:opacity-45 transition cursor-pointer"
+                title="Add boulders, shrubs, house grounding skirts, decals & lighting without moving structures"
               >
                 {polishing ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Layers className="w-3.5 h-3.5 text-zinc-400" />
                 )}
-                {polishing ? 'Polishing…' : 'Add Visual Weight ✨'}
+                {polishing ? 'Polishing...' : 'Add Detail'}
               </button>
 
               <button
                 type="button"
                 disabled={generatingVibe || !prompt.trim()}
                 onClick={handleVibeCheck}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700/70 disabled:opacity-50 transition cursor-pointer"
+                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] disabled:opacity-45 transition cursor-pointer"
                 title="Generate an optional concept moodboard before building"
               >
                 {generatingVibe ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <ImageIcon className="w-3.5 h-3.5 text-sky-400" />
+                  <ImageIcon className="w-3.5 h-3.5 text-zinc-400" />
                 )}
-                Vibe Check Art
+                Moodboard
               </button>
             </div>
 
             {statusMsg && (
-              <div className="rounded-lg bg-emerald-500/15 border border-emerald-500/40 p-2.5 text-xs text-emerald-200 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 shrink-0 text-emerald-400" />
-                <span>{statusMsg}</span>
+              <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/25 p-2.5 text-xs text-emerald-200">
+                {statusMsg}
               </div>
             )}
             {errorMsg && (
-              <div className="rounded-lg bg-red-950/50 border border-red-500/40 p-2.5 text-xs text-red-200">
+              <div className="rounded-lg bg-rose-500/10 border border-rose-500/25 p-2.5 text-xs text-rose-200">
                 {errorMsg}
               </div>
             )}
           </div>
 
-          {/* Optional Vibe Check Concept Image */}
+          {/* Optional Concept Moodboard */}
           {vibeImage && (
-            <div className="rounded-xl border border-amber-400/40 bg-slate-900/75 overflow-hidden">
-              <div className="px-3 py-2 bg-amber-500/10 border-b border-amber-400/25 flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-200">
-                  Vibe Check Moodboard (Inspiration Only)
-                </span>
+            <div className="rounded-lg border border-white/[0.1] bg-[#141417] overflow-hidden">
+              <div className="px-3 py-2 border-b border-white/[0.07] flex items-center justify-between">
+                <span className="text-xs font-medium text-zinc-300">Concept moodboard</span>
                 <button
                   type="button"
                   onClick={() => setVibeImage(null)}
-                  className="text-slate-400 hover:text-slate-200 cursor-pointer"
+                  className="text-zinc-500 hover:text-zinc-200 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <img src={vibeImage} alt="Vibe check concept" className="w-full object-cover max-h-56" />
+              <img src={vibeImage} alt="Concept moodboard" className="w-full object-cover max-h-56" />
             </div>
           )}
 
-          {/* Clean Collapsible Advanced Tools (Zero Clutter!) */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 divide-y divide-slate-800/80 overflow-hidden">
-            {/* 1. Reference Screenshot Underlay */}
+          {/* Minimal Hairline Accordions */}
+          <div className="border-t border-white/[0.07] divide-y divide-white/[0.06]">
             <div>
               <button
                 type="button"
                 onClick={() => setOpenAdvanced((a) => (a === 'ref' ? 'none' : 'ref'))}
-                className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-300 hover:bg-slate-800/40 cursor-pointer"
+                className="w-full py-2.5 flex items-center justify-between text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer transition"
               >
                 <span>
-                  Planet Maker Reference Screenshot {screenshotUnderlay ? '(Attached)' : ''}
+                  Reference screenshot underlay {screenshotUnderlay ? '(attached)' : ''}
                 </span>
                 {openAdvanced === 'ref' ? (
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                  <ChevronDown className="w-3.5 h-3.5 text-zinc-500" />
                 ) : (
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-500" />
                 )}
               </button>
               {openAdvanced === 'ref' && (
-                <div className="px-3.5 pb-3 space-y-2">
+                <div className="pb-3 space-y-2">
                   <input
                     ref={imgInputRef}
                     type="file"
@@ -644,16 +649,16 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => imgInputRef.current?.click()}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.09] cursor-pointer"
                     >
-                      <Upload className="w-3.5 h-3.5 text-sky-400" />
-                      {screenshotUnderlay ? 'Replace Screenshot' : 'Upload Screenshot'}
+                      <Upload className="w-3.5 h-3.5 text-zinc-400" />
+                      {screenshotUnderlay ? 'Replace' : 'Upload image'}
                     </button>
                     {screenshotUnderlay && (
                       <button
                         type="button"
                         onClick={() => onScreenshotUnderlayChange(null)}
-                        className="text-xs text-red-300 hover:underline cursor-pointer"
+                        className="text-xs text-zinc-400 hover:text-rose-300 cursor-pointer"
                       >
                         Remove
                       </button>
@@ -663,29 +668,28 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                     <img
                       src={screenshotUnderlay}
                       alt="Reference"
-                      className="w-full h-24 object-cover rounded-lg border border-slate-700"
+                      className="w-full h-24 object-cover rounded-lg border border-white/[0.08]"
                     />
                   )}
                 </div>
               )}
             </div>
 
-            {/* 3. Export / Import Blueprint JSON */}
             <div>
               <button
                 type="button"
                 onClick={() => setOpenAdvanced((a) => (a === 'json' ? 'none' : 'json'))}
-                className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-300 hover:bg-slate-800/40 cursor-pointer"
+                className="w-full py-2.5 flex items-center justify-between text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer transition"
               >
-                <span>Export / Import Blueprint JSON</span>
+                <span>Import / Export blueprint JSON</span>
                 {openAdvanced === 'json' ? (
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                  <ChevronDown className="w-3.5 h-3.5 text-zinc-500" />
                 ) : (
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-500" />
                 )}
               </button>
               {openAdvanced === 'json' && (
-                <div className="px-3.5 pb-3 flex items-center gap-2">
+                <div className="pb-3 flex items-center gap-2">
                   <input
                     ref={importInputRef}
                     type="file"
@@ -696,16 +700,16 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => importInputRef.current?.click()}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.09] cursor-pointer"
                   >
-                    <Upload className="w-3.5 h-3.5 text-sky-400" /> Import JSON
+                    <Upload className="w-3.5 h-3.5 text-zinc-400" /> Import
                   </button>
                   <button
                     type="button"
                     onClick={handleExportJson}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.09] cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5 text-emerald-400" /> Export JSON
+                    <Download className="w-3.5 h-3.5 text-zinc-400" /> Export
                   </button>
                 </div>
               )}

@@ -13,10 +13,7 @@ import {
   Package,
   RotateCw,
   Settings,
-  ShieldAlert,
-  ShieldCheck,
   Smartphone,
-  Sparkles,
   Trash2,
   Wand2,
   X,
@@ -104,15 +101,15 @@ function loadSettings(): AISettings {
 const TIER_PILL: Record<BlueprintPlan['progressionTier'], { label: string; cls: string }> = {
   early: {
     label: 'Early',
-    cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+    cls: 'bg-white/[0.06] text-zinc-300 border-white/[0.08]',
   },
   mid_lv14: {
     label: 'Lv. 14',
-    cls: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+    cls: 'bg-white/[0.06] text-zinc-300 border-white/[0.08]',
   },
   endgame_lv23: {
-    label: 'Endgame Lv. 23+',
-    cls: 'bg-sky-500/15 text-sky-300 border-sky-400/40',
+    label: 'Lv. 23+',
+    cls: 'bg-white/[0.06] text-zinc-200 border-white/[0.1]',
   },
 };
 
@@ -668,177 +665,131 @@ function StudioApp() {
   const tierBadge = TIER_PILL[effectivePlan.progressionTier];
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Calm, Uncluttered Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090e1c]/92 backdrop-blur-md">
-        <div className="max-w-[1680px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-          {/* Brand */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
-              <Sparkles className="w-4 h-4 text-slate-950" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <h1 className="text-sm font-extrabold tracking-tight text-slate-100 truncate">
-                  {activeGamePack.shortName ?? activeGamePack.name} Architect
-                </h1>
-                <button
-                  type="button"
-                  onClick={() => setPackModalOpen(true)}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 hover:bg-slate-700 text-sky-200 border border-slate-700 cursor-pointer shrink-0"
-                  title="Switch Game Pack (Petit Planet, Serenitea Pot, Animal Crossing, Stardew, Minecraft, or Custom)"
-                >
-                  <Gamepad2 className="w-3 h-3 text-sky-400" />
-                  Packs
-                </button>
-              </div>
-              <p className="text-[10px] text-slate-400 hidden sm:block">
-                {activeGamePack.packId === 'petit-planet'
-                  ? '1:1 Full-Planet Studio · 10 × 8.5 Chunks'
-                  : `${activeGamePack.worldGrid.defaultChunkSize}×${activeGamePack.worldGrid.defaultChunkSize} Grid · ${activeGamePack.budgetLabel ?? 'Area Load'} Pack`}
-              </p>
-            </div>
-          </div>
-
-          {/* Clean Active Blueprint Dropdown Selector (Zero Pill Overflow!) */}
-          <div className="relative flex-1 max-w-md">
-            <select
-              aria-label="Select active district blueprint"
-              value={activePlan.id}
-              onChange={(e) => {
-                handleSelectPlan(e.target.value);
-                if (viewMode === 'planet') setViewMode('3d');
-              }}
-              className="w-full appearance-none rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-slate-600 pl-3.5 pr-9 py-1.5 text-xs font-semibold text-slate-100 focus:border-sky-400 focus:outline-none cursor-pointer truncate"
-            >
-              {plans.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.title} ({p.planetRegion?.label ?? 'Zone'})
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
-
-          {/* Right Status + Settings */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('inspect');
-                setInspectSubTab('load');
-              }}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
-                validation.valid
-                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
-                  : 'bg-red-500/15 text-red-300 border-red-500/35'
-              }`}
-              title="Inspect Chunk Area Load & Game Rules"
-            >
-              {validation.valid ? (
-                <ShieldCheck className="w-3.5 h-3.5" />
-              ) : (
-                <ShieldAlert className="w-3.5 h-3.5" />
-              )}
-              <span className="font-mono">{validation.score}/100</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCompanionModalOpen(true)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                companionClients > 0
-                  ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border-emerald-400/50'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-700/70'
-              }`}
-              title="Pair iPhone QR or Windows PC Mini-HUD Companion (Phase 3A)"
-            >
-              <Smartphone
-                className={`w-3.5 h-3.5 ${
-                  companionClients > 0 ? 'text-emerald-400' : 'text-sky-400'
-                }`}
+    <div className="min-h-screen xl:h-screen xl:overflow-hidden flex flex-col bg-[#09090b] text-zinc-100">
+      {/* Precision 48px Top Application Bar (Linear / Figma aesthetic) */}
+      <header className="h-12 shrink-0 z-30 border-b border-white/[0.08] bg-[#09090b]/95 backdrop-blur-md px-3.5 flex items-center justify-between gap-3">
+        {/* Left: Minimal Geometric Brand Mark + Pack Switcher */}
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-[#16161a] border border-white/[0.1] flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" stroke="#fafafa" strokeWidth="1.75" />
+              <ellipse
+                cx="12"
+                cy="12"
+                rx="10"
+                ry="3.6"
+                transform="rotate(-22 12 12)"
+                stroke="#a1a1aa"
+                strokeWidth="1.5"
               />
-              <span className="hidden sm:inline">Companion</span>
-              {companionClients > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold bg-emerald-400 text-slate-950">
-                  {companionClients}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/70 transition cursor-pointer"
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  hasLiveAI ? 'bg-emerald-400' : 'bg-amber-400'
-                }`}
-              />
-              <Settings className="w-3.5 h-3.5 text-slate-400" />
-              <span className="hidden sm:inline">Settings</span>
-            </button>
+            </svg>
           </div>
+          <h1 className="text-[13px] font-semibold tracking-[-0.015em] text-zinc-100 truncate">
+            {activeGamePack.shortName ?? activeGamePack.name}
+          </h1>
+          <span className="text-zinc-700 hidden sm:inline">/</span>
+          <button
+            type="button"
+            onClick={() => setPackModalOpen(true)}
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] transition cursor-pointer shrink-0"
+            title="Switch Game Pack or import a custom .pack.json"
+          >
+            <Gamepad2 className="w-3.5 h-3.5 text-zinc-400" />
+            <span className="hidden sm:inline">Packs</span>
+          </button>
+        </div>
+
+        {/* Center: Clean Active District Selector */}
+        <div className="relative flex-1 max-w-sm">
+          <select
+            aria-label="Select active district blueprint"
+            value={activePlan.id}
+            onChange={(e) => {
+              handleSelectPlan(e.target.value);
+              if (viewMode === 'planet') setViewMode('3d');
+            }}
+            className="w-full appearance-none rounded-lg bg-[#111113] border border-white/[0.08] hover:border-white/[0.15] pl-3 pr-8 py-1.5 text-xs font-medium text-zinc-200 focus:border-white/30 focus:outline-none cursor-pointer truncate transition"
+          >
+            {plans.map((p) => (
+              <option key={p.id} value={p.id} className="bg-[#111113] text-zinc-100">
+                {p.title} ({p.planetRegion?.label ?? 'Zone'})
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="w-3.5 h-3.5 text-zinc-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        </div>
+
+        {/* Right: Quiet Telemetry + Companion + Settings */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('inspect');
+              setInspectSubTab('load');
+            }}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-[#111113] hover:bg-white/[0.06] border border-white/[0.08] transition cursor-pointer"
+            title="Inspect Chunk Area Load & Game Rules"
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                validation.valid ? 'bg-emerald-400' : 'bg-rose-400'
+              }`}
+            />
+            <span className="font-mono text-[11px]">{validation.score}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCompanionModalOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#111113] hover:bg-white/[0.06] text-zinc-200 border border-white/[0.08] transition cursor-pointer"
+            title="Pair iPhone QR, Windows Mini-HUD, or Tracing-Paper Overlay"
+          >
+            <Smartphone className="w-3.5 h-3.5 text-zinc-400" />
+            <span className="hidden sm:inline">Companion</span>
+            {companionClients > 0 && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                {companionClients}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#111113] hover:bg-white/[0.06] text-zinc-300 border border-white/[0.08] transition cursor-pointer"
+            title="AI Providers & Calibration Settings"
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                hasLiveAI ? 'bg-emerald-400' : 'bg-amber-400'
+              }`}
+            />
+            <Settings className="w-3.5 h-3.5 text-zinc-400" />
+            <span className="hidden md:inline">Settings</span>
+          </button>
         </div>
       </header>
 
-      {/* Main Two-Column Studio Workspace */}
-      <main className="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 xl:grid-cols-[1.4fr_1fr] gap-4">
-        {/* LEFT COLUMN: Hero Viewport (Full Planet 1:1 / 3D Cozy Diorama / 2D Map) */}
-        <section className="flex flex-col gap-2.5 min-h-[640px]">
-          {/* Compact Contextual Info Bar (only when viewing a specific 3D/2D district) */}
-          {viewMode !== 'planet' && (
-            <div className="rounded-xl border border-slate-800/90 bg-slate-900/65 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <h2 className="text-sm font-extrabold text-slate-100 truncate">
-                  {effectivePlan.title}
-                </h2>
-                <span
-                  className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md border ${tierBadge.cls}`}
-                >
-                  {tierBadge.label}
-                </span>
-                {effectivePlan.planetRegion && (
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('planet')}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer"
-                    title="Jump to Full Planet (1:1) overview"
-                  >
-                    {effectivePlan.planetRegion.label}
-                  </button>
-                )}
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                {effectivePlan.themePalette.slice(0, 4).map((swatch) => (
-                  <span
-                    key={swatch.name}
-                    className="w-3 h-3 rounded-full border border-slate-700"
-                    style={{ backgroundColor: swatch.hex }}
-                    title={`${swatch.name} — ${swatch.role}`}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
+      {/* Edge-to-Edge Full-Bleed Creative Studio Split */}
+      <main className="flex-1 flex flex-col xl:flex-row min-h-0 overflow-hidden">
+        {/* LEFT: Full-Bleed Interactive Viewport */}
+        <section className="relative flex-1 flex flex-col min-w-0 min-h-[580px] xl:min-h-0 bg-[#09090b]">
           {planetActionError && (
-            <div className="rounded-xl border border-red-500/40 bg-red-950/50 px-3.5 py-2 text-xs text-red-200 flex items-center justify-between gap-2">
+            <div className="absolute top-14 left-1/2 -translate-x-1/2 z-40 max-w-lg w-[92%] rounded-lg border border-rose-500/30 bg-[#181014]/95 backdrop-blur-md px-3.5 py-2 text-xs text-rose-200 flex items-center justify-between gap-2 shadow-xl">
               <span>{planetActionError}</span>
               <button
                 type="button"
                 onClick={() => setPlanetActionError(null)}
-                className="text-red-300 hover:text-white cursor-pointer"
+                className="text-rose-300 hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
           )}
 
-          {/* Hero Interactive Viewport */}
-          <div className="flex-1 min-h-[560px]">
+          {/* Full-Bleed Viewport */}
+          <div className="flex-1 min-h-0">
             <BlueprintCanvas
               viewMode={viewMode}
               onChangeViewMode={setViewMode}
@@ -875,19 +826,21 @@ function StudioApp() {
             />
           </div>
 
-          {/* Selected Object Quick Nudge / Rotate / Delete Bar */}
+          {/* Floating Figma-Style Selection Action Bar */}
           {selectedObject && viewMode !== 'planet' && (
-            <div className="rounded-xl border border-sky-500/40 bg-slate-900/92 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-bold text-sky-200">{selectedObject.name}</span>
-                <span className="font-mono text-[11px] text-slate-300">
-                  ({selectedObject.x}, {selectedObject.y}) · {selectedObject.w}×
-                  {selectedObject.h} · Layer {selectedObject.layer}
+            <div className="absolute bottom-14 left-1/2 -translate-x-1/2 z-30 max-w-[94%] rounded-xl border border-white/[0.12] bg-[#111113]/95 backdrop-blur-xl px-3 py-1.5 flex flex-wrap items-center gap-2.5 text-xs shadow-2xl">
+              <div className="flex items-center gap-2">
+                <span className="font-medium text-zinc-100">{selectedObject.name}</span>
+                <span className="font-mono text-[11px] text-zinc-400">
+                  ({selectedObject.x},{selectedObject.y}) · {selectedObject.w}×{selectedObject.h} · L
+                  {selectedObject.layer}
                 </span>
-                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  Load: {selectedObject.areaLoad.toFixed(1)}
+                <span className="font-mono text-[11px] text-zinc-400">
+                  {selectedObject.areaLoad.toFixed(0)} load
                 </span>
               </div>
+
+              <div className="h-4 w-px bg-white/[0.1]" />
 
               <div className="flex items-center gap-1">
                 {!selectedObject.lockedAnchor && (
@@ -898,7 +851,7 @@ function StudioApp() {
                         handleUpdateActivePlan(nudgeObject(effectivePlan, selectedObject.id, -1, 0))
                       }
                       title="Nudge West"
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-white/[0.08] text-zinc-300 cursor-pointer"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                     </button>
@@ -908,7 +861,7 @@ function StudioApp() {
                         handleUpdateActivePlan(nudgeObject(effectivePlan, selectedObject.id, 0, -1))
                       }
                       title="Nudge North"
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-white/[0.08] text-zinc-300 cursor-pointer"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                     </button>
@@ -918,7 +871,7 @@ function StudioApp() {
                         handleUpdateActivePlan(nudgeObject(effectivePlan, selectedObject.id, 0, 1))
                       }
                       title="Nudge South"
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-white/[0.08] text-zinc-300 cursor-pointer"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
@@ -928,7 +881,7 @@ function StudioApp() {
                         handleUpdateActivePlan(nudgeObject(effectivePlan, selectedObject.id, 1, 0))
                       }
                       title="Nudge East"
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-white/[0.08] text-zinc-300 cursor-pointer"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -938,7 +891,7 @@ function StudioApp() {
                         handleUpdateActivePlan(rotateObject(effectivePlan, selectedObject.id))
                       }
                       title="Rotate 90°"
-                      className="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-semibold cursor-pointer"
+                      className="flex items-center gap-1 px-2 py-1 rounded-md hover:bg-white/[0.08] text-zinc-200 text-[11px] font-medium cursor-pointer"
                     >
                       <RotateCw className="w-3 h-3" /> Rotate
                     </button>
@@ -949,7 +902,7 @@ function StudioApp() {
                         setSelectedObjectId(null);
                       }}
                       title="Remove item"
-                      className="p-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 cursor-pointer"
+                      className="p-1.5 rounded-md hover:bg-rose-500/15 text-zinc-400 hover:text-rose-300 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -958,23 +911,23 @@ function StudioApp() {
                 <button
                   type="button"
                   onClick={() => setSelectedObjectId(null)}
-                  className="p-1 text-slate-400 hover:text-slate-100 cursor-pointer ml-1"
+                  className="p-1 text-zinc-500 hover:text-zinc-200 cursor-pointer ml-0.5"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
           )}
         </section>
 
-        {/* RIGHT COLUMN: Clean 4-Tab Studio Workbench (Zero Overflow!) */}
-        <section className="flex flex-col rounded-2xl border border-slate-700/60 bg-slate-950/65 backdrop-blur-md overflow-hidden shadow-2xl max-h-[calc(100vh-5.5rem)] xl:sticky xl:top-16">
-          {/* Clean 4 Equal Primary Tabs */}
-          <div className="grid grid-cols-4 border-b border-slate-800/90 bg-slate-900/85 p-1.5 gap-1">
+        {/* RIGHT: Clean Flat Architectural Inspector Sidebar */}
+        <aside className="w-full xl:w-[400px] 2xl:w-[424px] shrink-0 flex flex-col bg-[#0e0e11] border-t xl:border-t-0 xl:border-l border-white/[0.08] min-h-0">
+          {/* Minimal Underline Navigation Strip */}
+          <div className="h-10 shrink-0 grid grid-cols-4 border-b border-white/[0.07] px-2">
             {(
               [
                 ['design', 'Design', Wand2],
-                ['guide', 'Build Guide', BookOpen],
+                ['guide', 'Guide', BookOpen],
                 ['inspect', 'Inspect', Gauge],
                 ['catalog', 'Catalog', Database],
               ] as const
@@ -985,21 +938,51 @@ function StudioApp() {
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                    active
-                      ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent'
+                  className={`relative flex items-center justify-center gap-1.5 text-xs font-medium transition cursor-pointer ${
+                    active ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{label}</span>
+                  <span>{label}</span>
+                  {active && (
+                    <span className="absolute bottom-0 inset-x-3 h-[2px] rounded-full bg-white" />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* Scrollable Tab Body */}
-          <div ref={rightPanelRef} className="flex-1 overflow-y-auto p-3.5">
+          {/* Quiet Context Meta Row (District Tier + Palette Swatches) */}
+          <div className="shrink-0 px-4 py-2 border-b border-white/[0.06] flex items-center justify-between gap-2 text-[11px]">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className={`font-mono px-1.5 py-0.5 rounded border text-[10px] ${tierBadge.cls}`}>
+                {tierBadge.label}
+              </span>
+              {effectivePlan.planetRegion && (
+                <button
+                  type="button"
+                  onClick={() => setViewMode('planet')}
+                  className="text-zinc-400 hover:text-zinc-100 truncate cursor-pointer transition"
+                  title="View on 1:1 Planet Atlas"
+                >
+                  {effectivePlan.planetRegion.label}
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+              {effectivePlan.themePalette.slice(0, 4).map((swatch) => (
+                <span
+                  key={swatch.name}
+                  className="w-2.5 h-2.5 rounded-full ring-1 ring-white/15"
+                  style={{ backgroundColor: swatch.hex }}
+                  title={`${swatch.name} — ${swatch.role}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Scrollable Inspector Body */}
+          <div ref={rightPanelRef} className="flex-1 overflow-y-auto p-4">
             {activeTab === 'design' && (
               <DesignStudioPanel
                 activePack={activeGamePack}
@@ -1026,31 +1009,31 @@ function StudioApp() {
             )}
 
             {activeTab === 'guide' && (
-              <div className="space-y-3.5">
-                <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-900/90 p-1 border border-slate-800">
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#161619] p-1 border border-white/[0.07]">
                   <button
                     type="button"
                     onClick={() => setGuideSubTab('steps')}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
                       guideSubTab === 'steps'
-                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#26262b] text-white shadow-sm'
+                        : 'text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     <BookOpen className="w-3.5 h-3.5" />
-                    LEGO Steps
+                    Build Steps
                   </button>
                   <button
                     type="button"
                     onClick={() => setGuideSubTab('shopping')}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
                       guideSubTab === 'shopping'
-                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#26262b] text-white shadow-sm'
+                        : 'text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     <Package className="w-3.5 h-3.5" />
-                    Shopping & Blueprints
+                    Supplies &amp; Sets
                   </button>
                 </div>
 
@@ -1077,31 +1060,31 @@ function StudioApp() {
             )}
 
             {activeTab === 'inspect' && (
-              <div className="space-y-3.5">
-                <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-900/90 p-1 border border-slate-800">
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#161619] p-1 border border-white/[0.07]">
                   <button
                     type="button"
                     onClick={() => setInspectSubTab('load')}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
                       inspectSubTab === 'load'
-                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#26262b] text-white shadow-sm'
+                        : 'text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     <Gauge className="w-3.5 h-3.5" />
-                    Area Load & Rules
+                    Load &amp; Audit
                   </button>
                   <button
                     type="button"
                     onClick={() => setInspectSubTab('coach')}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
                       inspectSubTab === 'coach'
-                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#26262b] text-white shadow-sm'
+                        : 'text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     <Camera className="w-3.5 h-3.5" />
-                    Screenshot Coach
+                    Critique Coach
                   </button>
                 </div>
 
@@ -1132,7 +1115,7 @@ function StudioApp() {
               />
             )}
           </div>
-        </section>
+        </aside>
       </main>
 
       <GamePackModal

@@ -79,36 +79,36 @@ export const GamePackModal: React.FC<GamePackModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-xl rounded-2xl border border-slate-700/80 bg-[#0b1224] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="w-full max-w-xl rounded-xl border border-white/[0.1] bg-[#111113] shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 bg-slate-900/85">
-          <div className="flex items-center gap-2">
-            <Gamepad2 className="w-4 h-4 text-sky-400" />
+        <div className="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <Gamepad2 className="w-4 h-4 text-zinc-400 shrink-0" />
             <div>
-              <h2 className="text-sm font-extrabold text-slate-100">
-                Multi-Game Pack Switcher (Phase 3C)
+              <h2 className="text-sm font-semibold text-zinc-100">
+                Game Packs
               </h2>
-              <p className="text-[11px] text-slate-400">
-                Swap game rules, catalogs, cliff limits &amp; AI prompts — your Petit Planet saves stay untouched!
+              <p className="text-[11px] text-zinc-500">
+                Swap grid rules, item catalogs, cliff caps, and AI prompts—your saves stay isolated per pack.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-100 cursor-pointer"
+            className="p-1 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-4 space-y-3 max-h-[76vh] overflow-y-auto">
+        <div className="p-5 space-y-3 max-h-[76vh] overflow-y-auto">
           <div className="space-y-2">
             {bundles.map((b) => {
               const isSelected = b.pack.packId === activePackId;
-              const accent = b.pack.accentHex ?? '#38bdf8';
+              const accent = b.pack.accentHex ?? '#a1a1aa';
               const maxLayer =
                 b.pack.worldGrid.baseElevationLayer + b.pack.worldGrid.maxHighlandDelta;
 
@@ -120,39 +120,39 @@ export const GamePackModal: React.FC<GamePackModalProps> = ({
                     onSelectPack(b.pack.packId);
                     onClose();
                   }}
-                  className={`w-full text-left rounded-xl border p-3 transition cursor-pointer ${
+                  className={`w-full text-left rounded-lg border p-3 transition cursor-pointer ${
                     isSelected
-                      ? 'bg-sky-500/15 border-sky-400/60 shadow-md'
-                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-600'
+                      ? 'bg-[#18181c] border-white/25'
+                      : 'bg-[#141417] border-white/[0.07] hover:border-white/[0.16]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className="w-3 h-3 rounded-full shrink-0"
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: accent }}
                       />
-                      <span className="text-xs font-extrabold text-slate-100 truncate">
+                      <span className="text-xs font-semibold text-zinc-100 truncate">
                         {b.pack.name}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-500">
+                      <span className="text-[10px] font-mono text-zinc-500">
                         v{b.pack.version}
                       </span>
                     </div>
                     {isSelected && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white text-zinc-950 shrink-0">
                         <Check className="w-3 h-3" /> Active
                       </span>
                     )}
                   </div>
 
-                  <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
                     {b.pack.calibrationNote}
                   </p>
 
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950/80 border border-slate-800 text-sky-300">
-                      <Layers className="w-2.5 h-2.5" />
+                  <div className="flex flex-wrap gap-1.5 mt-2.5">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-[#0e0e11] border border-white/[0.07] text-zinc-300">
+                      <Layers className="w-2.5 h-2.5 text-zinc-500" />
                       {b.pack.worldGrid.maxHighlandDelta === 0
                         ? 'Flat Layer 1'
                         : `Layers 1–${maxLayer}${
@@ -161,16 +161,16 @@ export const GamePackModal: React.FC<GamePackModalProps> = ({
                               : ''
                           }`}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950/80 border border-slate-800 text-emerald-300">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0e0e11] border border-white/[0.07] text-zinc-300">
                       {b.pack.worldGrid.defaultChunkSize}×{b.pack.worldGrid.defaultChunkSize} Grid ·{' '}
                       {b.pack.budgetLabel ?? 'Area Load'}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950/80 border border-slate-800 text-slate-300">
-                      {b.pack.catalog.length} Items
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0e0e11] border border-white/[0.07] text-zinc-400">
+                      {b.pack.catalog.length} items
                     </span>
                     {b.pack.worldGrid.hasBeachPerimeter && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200">
-                        Beach Edge Rules
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0e0e11] border border-white/[0.07] text-zinc-400">
+                        Beach perimeter
                       </span>
                     )}
                   </div>
@@ -180,21 +180,21 @@ export const GamePackModal: React.FC<GamePackModalProps> = ({
           </div>
 
           {statusMsg && (
-            <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 p-2 text-xs text-emerald-200">
+            <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-2.5 text-xs text-emerald-200">
               {statusMsg}
             </div>
           )}
           {errorMsg && (
-            <div className="rounded-lg border border-red-500/40 bg-red-950/40 p-2 text-xs text-red-200">
+            <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2.5 text-xs text-rose-200">
               {errorMsg}
             </div>
           )}
 
           {/* Custom Pack Import / Export */}
-          <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Export any pack as a template to build custom game packs.</span>
+              <span>Export any pack as JSON to create custom packs.</span>
             </div>
             <div className="flex items-center gap-1.5">
               <input
@@ -207,16 +207,16 @@ export const GamePackModal: React.FC<GamePackModalProps> = ({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] transition cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5 text-sky-400" /> Import Pack
+                <Upload className="w-3.5 h-3.5 text-zinc-400" /> Import
               </button>
               <button
                 type="button"
                 onClick={handleExportActivePack}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] transition cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-400" /> Export Active
+                <Download className="w-3.5 h-3.5 text-zinc-400" /> Export active
               </button>
             </div>
           </div>

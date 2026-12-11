@@ -98,42 +98,47 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
   const isLoopbackOnly = !info?.interfaces || info.interfaces.length === 0;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-700/80 bg-[#0b1224] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="w-full max-w-lg rounded-xl border border-white/[0.1] bg-[#111113] shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 bg-slate-900/80">
+        <div className="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-sky-400" />
-            <h2 className="text-sm font-extrabold text-slate-100">
-              Live Second-Screen Companion (Phase 3A)
+            <Smartphone className="w-4 h-4 text-zinc-400" />
+            <h2 className="text-sm font-semibold text-zinc-100">
+              Second-Screen Companion &amp; Overlay
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-100 cursor-pointer"
+            className="p-1 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-4 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div className="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
           {/* Live Status Strip */}
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-3 py-2 flex items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2 min-w-0">
+          <div className="rounded-lg border border-white/[0.08] bg-[#141417] px-3 py-2.5 flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2.5 min-w-0">
               <Wifi
                 className={`w-4 h-4 shrink-0 ${
-                  companionClients > 0 ? 'text-emerald-400' : 'text-sky-400'
+                  companionClients > 0 ? 'text-emerald-400' : 'text-zinc-400'
                 }`}
               />
               <div className="min-w-0">
-                <div className="font-bold text-slate-100 truncate">
+                <div className="font-medium text-zinc-100 truncate">
                   Streaming: {activePlanTitle}
                 </div>
-                <div className="text-[11px] text-emerald-300">
+                <div className="text-[11px] text-zinc-400 flex items-center gap-1.5 mt-0.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      companionClients > 0 ? 'bg-emerald-400' : 'bg-zinc-500'
+                    }`}
+                  />
                   {companionClients > 0
-                    ? `${companionClients} companion screen${companionClients === 1 ? '' : 's'} live-synced!`
+                    ? `${companionClients} companion screen${companionClients === 1 ? '' : 's'} synced`
                     : 'Ready to pair · Real-time bidirectional step sync'}
                 </div>
               </div>
@@ -144,7 +149,7 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
                 onForceResync();
                 void fetchInfo(selectedIp || undefined);
               }}
-              className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer shrink-0"
+              className="p-1.5 rounded-md bg-[#161619] hover:bg-[#26262b] border border-white/[0.08] text-zinc-300 transition cursor-pointer shrink-0"
               title="Refresh LAN info & push current state"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -152,60 +157,62 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
           </div>
 
           {errorMsg && (
-            <div className="rounded-xl border border-red-500/40 bg-red-950/40 p-2.5 text-xs text-red-200">
+            <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2.5 text-xs text-rose-200">
               {errorMsg}
             </div>
           )}
 
           {/* QR Code + Pair Instructions */}
-          <div className="grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-4 items-center">
-            <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-3 shadow-inner border border-slate-300 mx-auto w-[184px] h-[184px]">
+          <div className="grid grid-cols-1 sm:grid-cols-[184px_1fr] gap-4 items-center">
+            <div className="flex flex-col items-center justify-center rounded-xl bg-white p-3 border border-white/20 mx-auto w-[180px] h-[180px]">
               {info?.qrSvg ? (
                 <div
                   className="w-full h-full [&>svg]:w-full [&>svg]:h-full"
                   dangerouslySetInnerHTML={{ __html: info.qrSvg }}
                 />
               ) : (
-                <div className="text-xs text-slate-500 font-semibold">Generating QR…</div>
+                <div className="text-xs text-zinc-500 font-medium">Generating QR…</div>
               )}
             </div>
 
-            <div className="space-y-2.5 text-xs">
+            <div className="space-y-3 text-xs">
               <div>
-                <div className="font-bold text-slate-100 flex items-center gap-1.5">
-                  <Smartphone className="w-3.5 h-3.5 text-sky-400" />
+                <div className="font-medium text-zinc-100 flex items-center gap-1.5">
+                  <Smartphone className="w-3.5 h-3.5 text-zinc-400" />
                   1. iPhone / iPad (Same Wi-Fi)
                 </div>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
-                  Point your iPhone Camera at the QR code. Tap <strong>Wake</strong> inside the Companion so your screen stays on while you build!
+                <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                  Scan the QR code with Camera. Tap <strong className="text-zinc-200 font-medium">Wake</strong> inside the Companion so your screen stays on while building.
                 </p>
               </div>
 
               <div>
-                <div className="font-bold text-slate-100 flex items-center gap-1.5">
-                  <Monitor className="w-3.5 h-3.5 text-emerald-400" />
-                  2. Windows Gaming PC Mini-HUD
+                <div className="font-medium text-zinc-100 flex items-center gap-1.5">
+                  <Monitor className="w-3.5 h-3.5 text-zinc-400" />
+                  2. Windows PC Mini-HUD
                 </div>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
-                  Open the LAN URL below on your Windows PC browser and snap it narrow beside <em>Petit Planet</em> (uses <kbd className="px-1 rounded bg-slate-800 text-slate-200">←</kbd> <kbd className="px-1 rounded bg-slate-800 text-slate-200">→</kbd> &amp; <kbd className="px-1 rounded bg-slate-800 text-slate-200">Space</kbd>).
+                <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                  Open the LAN URL on your PC browser beside <em>Petit Planet</em> (<kbd className="px-1 py-0.5 rounded bg-[#161619] border border-white/[0.1] text-zinc-200 font-mono text-[10px]">←</kbd>{' '}
+                  <kbd className="px-1 py-0.5 rounded bg-[#161619] border border-white/[0.1] text-zinc-200 font-mono text-[10px]">→</kbd>{' '}
+                  <kbd className="px-1 py-0.5 rounded bg-[#161619] border border-white/[0.1] text-zinc-200 font-mono text-[10px]">Space</kbd>).
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 text-[10px] text-emerald-300/90 pt-0.5">
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                Zero game-client hooks · 100% browser-only companion
+              <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 pt-0.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                Zero game-client hooks · Browser-only companion
               </div>
             </div>
           </div>
 
-          {/* Network Interface Picker (if Mac has multiple IPs like Wi-Fi + VPN) */}
+          {/* Network Interface Picker */}
           {info && info.interfaces.length > 1 && (
             <div className="space-y-1">
               <label
                 htmlFor="companion-ip-select"
-                className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block"
+                className="text-[11px] font-medium text-zinc-400 block"
               >
-                Host Network Adapter (Pick Your Home Wi-Fi IP)
+                Host network adapter
               </label>
               <select
                 id="companion-ip-select"
@@ -214,7 +221,7 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
                   setSelectedIp(e.target.value);
                   void fetchInfo(e.target.value);
                 }}
-                className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-100"
+                className="w-full rounded-lg bg-[#09090b] border border-white/[0.1] px-2.5 py-1.5 text-xs font-mono text-zinc-100 focus:border-white/30 focus:outline-none"
               >
                 {info.interfaces.map((iface) => (
                   <option key={`${iface.name}-${iface.address}`} value={iface.address}>
@@ -226,25 +233,25 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
           )}
 
           {isLoopbackOnly && info && (
-            <div className="rounded-lg border border-amber-500/35 bg-amber-950/30 p-2 text-[11px] text-amber-200">
-              Only loopback (`127.0.0.1`) detected—connect your Mac and iPhone/Windows PC to the same Wi-Fi network, then hit refresh above.
+            <div className="rounded-lg border border-amber-500/25 bg-amber-500/10 p-2.5 text-[11px] text-amber-200">
+              Only loopback (<code className="font-mono">127.0.0.1</code>) detected—connect your Mac and phone/PC to the same Wi-Fi network, then refresh.
             </div>
           )}
 
           {/* Copyable LAN URL + Pop-Out Button */}
-          <div className="space-y-2 pt-1 border-t border-slate-800">
+          <div className="space-y-2 pt-3 border-t border-white/[0.08]">
             <div className="flex items-center gap-1.5">
               <input
                 type="text"
                 readOnly
                 aria-label="Companion LAN URL"
                 value={info?.companionUrl ?? 'Loading…'}
-                className="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-mono text-sky-200 select-all"
+                className="flex-1 rounded-lg bg-[#09090b] border border-white/[0.1] px-3 py-2 text-xs font-mono text-zinc-200 select-all focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => void handleCopyUrl()}
-                className="px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy URL'}
@@ -254,36 +261,36 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
             <button
               type="button"
               onClick={handlePopOutHud}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
+              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] transition cursor-pointer"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
-              Pop Out Local Mini-HUD Window (Preview Here)
+              <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+              Pop out local Mini-HUD window
             </button>
 
-            {/* Phase 3B Opt-In Windows PC Tracing-Paper Overlay Launcher Card */}
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden mt-2">
+            {/* Opt-In PC Tracing-Paper Overlay Launcher Card */}
+            <div className="rounded-lg border border-white/[0.08] bg-[#141417] overflow-hidden mt-2">
               <button
                 type="button"
                 onClick={() => setShowOverlayCard((v) => !v)}
-                className="w-full px-3 py-2 flex items-center justify-between text-xs font-bold text-slate-200 hover:bg-slate-800/40 cursor-pointer"
+                className="w-full px-3 py-2.5 flex items-center justify-between text-xs font-medium text-zinc-200 hover:bg-white/[0.03] transition cursor-pointer"
               >
                 <span className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-amber-400" />
-                  Windows PC Tracing-Paper Overlay (Phase 3B · Opt-In)
+                  <Layers className="w-3.5 h-3.5 text-zinc-400" />
+                  PC Tracing-Paper Overlay (Opt-In)
                 </span>
                 {showOverlayCard ? (
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                  <ChevronDown className="w-3.5 h-3.5 text-zinc-500" />
                 ) : (
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-500" />
                 )}
               </button>
               {showOverlayCard && (
-                <div className="px-3 pb-3 space-y-2 text-[11px] text-slate-300 border-t border-slate-800/80 pt-2">
-                  <p className="text-slate-400 leading-relaxed">
-                    Passive visual-only click-through overlay (4-corner homography snapped onto one glowing 16×16 chunk box; never reads memory or sends game input — low-risk opt-in). Copy the <code className="text-sky-300">overlay/</code> folder to your Windows PC and run:
+                <div className="px-3 pb-3 space-y-2 text-[11px] text-zinc-400 border-t border-white/[0.06] pt-2.5">
+                  <p className="leading-relaxed">
+                    Passive visual-only click-through overlay (4-corner homography snapped onto one 16×16 chunk box; never reads memory or sends game input). Copy <code className="text-zinc-200 font-mono">overlay/</code> to your PC and run:
                   </p>
                   <div className="flex items-center gap-1.5">
-                    <code className="flex-1 rounded-lg bg-slate-950 border border-slate-800 px-2.5 py-1.5 font-mono text-[10px] text-amber-200 truncate">
+                    <code className="flex-1 rounded-md bg-[#09090b] border border-white/[0.08] px-2.5 py-1.5 font-mono text-[10px] text-zinc-200 truncate">
                       run_overlay.bat http://{info?.selectedIp ?? '127.0.0.1'}:{info?.port ?? 5173}
                     </code>
                     <button
@@ -298,13 +305,13 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
                           // ignore
                         }
                       }}
-                      className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-bold shrink-0 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-md bg-[#161619] hover:bg-[#26262b] text-zinc-200 border border-white/[0.08] text-[10px] font-medium shrink-0 transition cursor-pointer"
                     >
-                      {copiedCmd ? 'Copied!' : 'Copy'}
+                      {copiedCmd ? 'Copied' : 'Copy'}
                     </button>
                   </div>
-                  <div className="text-[10px] font-mono text-slate-400">
-                    Hotkeys: F8 Lock Click-Through · F9 Show/Hide · F6/F7 Opacity · Alt+←/→ Step
+                  <div className="text-[10px] font-mono text-zinc-500">
+                    Hotkeys: F8 Lock · F9 Hide · F6/F7 Opacity · Alt+←/→ Step
                   </div>
                 </div>
               )}

@@ -3,7 +3,7 @@ import {
   Camera,
   CheckCircle2,
   Loader2,
-  Sparkles,
+  ScanEye,
   Target,
   Upload,
 } from 'lucide-react';
@@ -112,14 +112,14 @@ export const CritiqueCoachPanel: React.FC<CritiqueCoachPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/65 p-3.5 space-y-3">
+      <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-3.5 space-y-3">
         <div>
-          <div className="flex items-center gap-1.5 text-sm font-bold text-slate-100">
-            <Camera className="w-4 h-4 text-sky-400" />
-            Architect Coach · Progress Screenshot Critique
+          <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-100">
+            <Camera className="w-3.5 h-3.5 text-zinc-400" />
+            Screenshot critique
           </div>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Upload a Planet Maker or UI-Free Preview shot after any session to get specific, zero-teardown adjustments scored against pro builder rules.
+          <p className="text-[11px] text-zinc-500 mt-1 leading-relaxed">
+            Upload a Planet Maker or UI-free preview shot after any session for zero-teardown adjustments scored against pro builder rules.
           </p>
         </div>
 
@@ -132,25 +132,25 @@ export const CritiqueCoachPanel: React.FC<CritiqueCoachPanelProps> = ({
         />
 
         {shotUrl ? (
-          <div className="rounded-xl overflow-hidden border border-slate-700/80 relative">
+          <div className="rounded-lg overflow-hidden border border-white/[0.1] relative bg-[#09090b]">
             <img src={shotUrl} alt="Progress screenshot" className="w-full max-h-48 object-cover" />
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="absolute top-2 right-2 text-[11px] bg-slate-950/85 hover:bg-slate-900 text-slate-100 px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer"
+              className="absolute top-2 right-2 text-[11px] font-medium bg-[#111113]/90 hover:bg-[#1f1f24] text-zinc-100 px-2.5 py-1 rounded-md border border-white/[0.12] transition cursor-pointer"
             >
-              Change Screenshot
+              Change shot
             </button>
           </div>
         ) : (
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="w-full rounded-xl border-2 border-dashed border-slate-700 hover:border-sky-400/60 bg-slate-950/50 py-6 flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-sky-300 transition cursor-pointer"
+            className="w-full rounded-lg border border-dashed border-white/[0.14] hover:border-white/30 bg-[#0e0e11] py-6 flex flex-col items-center justify-center gap-1.5 text-zinc-400 hover:text-zinc-200 transition cursor-pointer"
           >
-            <Upload className="w-5 h-5" />
-            <span className="text-xs font-semibold">Upload Planet Maker / UI-Free Preview Shot</span>
-            <span className="text-[10px] text-slate-500">PC 16:9 or iPhone/Android screenshots supported</span>
+            <Upload className="w-4 h-4" />
+            <span className="text-xs font-medium">Upload progress screenshot</span>
+            <span className="text-[10px] text-zinc-500">PC 16:9 or mobile screenshots supported</span>
           </button>
         )}
 
@@ -159,10 +159,10 @@ export const CritiqueCoachPanel: React.FC<CritiqueCoachPanelProps> = ({
             type="button"
             disabled={!shotUrl || loading}
             onClick={handleRunLiveCritique}
-            className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 disabled:opacity-50 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-zinc-950 disabled:opacity-40 transition cursor-pointer"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-            Analyze With Vision AI
+            {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ScanEye className="w-3.5 h-3.5" />}
+            Analyze screenshot
           </button>
           <button
             type="button"
@@ -170,14 +170,14 @@ export const CritiqueCoachPanel: React.FC<CritiqueCoachPanelProps> = ({
               setReport(SAMPLE_COACH_REPORT);
               setErrorMsg(null);
             }}
-            className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] transition cursor-pointer"
           >
-            Preview Sample Critique
+            Sample critique
           </button>
         </div>
 
         {errorMsg && (
-          <div className="rounded-lg bg-red-950/50 border border-red-500/40 p-2.5 text-xs text-red-200">
+          <div className="rounded-lg bg-rose-500/10 border border-rose-500/30 p-2.5 text-xs text-rose-200">
             {errorMsg}
           </div>
         )}
@@ -186,101 +186,102 @@ export const CritiqueCoachPanel: React.FC<CritiqueCoachPanelProps> = ({
       {/* Critique Output */}
       {report && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-sky-500/35 bg-slate-900/80 p-3.5">
+          <div className="rounded-lg border border-white/[0.1] bg-[#121215] p-3.5">
             <div className="flex items-center justify-between gap-2 mb-2">
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-sky-300">
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono text-zinc-500 truncate">
                   {report.provider}
                 </div>
-                <h4 className="text-sm font-bold text-slate-100">Architect Critique Report</h4>
+                <h4 className="text-xs font-semibold text-zinc-100 mt-0.5">Critique report</h4>
               </div>
-              <div className="font-mono text-2xl font-extrabold text-sky-300">
+              <div className="font-mono tabular-nums text-xl font-semibold text-white shrink-0">
                 {report.overallScore}
-                <span className="text-xs text-slate-500">/100</span>
+                <span className="text-xs text-zinc-500">/100</span>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">{report.summary}</p>
+            <p className="text-xs text-zinc-300 leading-relaxed">{report.summary}</p>
 
             {/* Next Best Action */}
             {report.nextBestAction && (
-              <div className="mt-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 p-2.5 flex items-start gap-2 text-xs text-emerald-200">
-                <Target className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <div className="mt-3 rounded-md bg-[#161619] border border-white/[0.08] p-2.5 flex items-start gap-2 text-xs text-zinc-200">
+                <Target className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold">Next 2-Minute Win: </span>
-                  {report.nextBestAction}
+                  <span className="font-medium text-white">Next 2-minute win: </span>
+                  <span className="text-zinc-300">{report.nextBestAction}</span>
                 </div>
               </div>
             )}
           </div>
 
           {/* Pro Heuristic Scorecard */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
-              Pro Design-Rule Scorecard
+          <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-3.5 space-y-2.5">
+            <h4 className="text-xs font-medium text-zinc-200">
+              Design-rule scorecard
             </h4>
             {report.heuristicScores.map((h) => (
               <div key={h.name} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-200">{h.name}</span>
-                  <span className="font-mono text-sky-300">{h.score}/100</span>
+                  <span className="font-medium text-zinc-200">{h.name}</span>
+                  <span className="font-mono tabular-nums text-zinc-300">{h.score}/100</span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div className="w-full h-1 rounded-full bg-white/[0.08] overflow-hidden">
                   <div
                     className={`h-full ${
                       h.score >= 80
                         ? 'bg-emerald-400'
                         : h.score >= 65
-                          ? 'bg-sky-400'
+                          ? 'bg-zinc-200'
                           : 'bg-amber-400'
                     }`}
                     style={{ width: `${h.score}%` }}
                   />
                 </div>
-                <div className="text-[11px] text-slate-400">{h.note}</div>
+                <div className="text-[11px] text-zinc-500">{h.note}</div>
               </div>
             ))}
           </div>
 
           {/* Zero-Teardown Fixes */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
-              Zero-Teardown Action Fixes
+          <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-3.5 space-y-2">
+            <h4 className="text-xs font-medium text-zinc-200">
+              Zero-teardown fixes
             </h4>
             {report.zeroTeardownFixes.map((fix, i) => (
               <div
                 key={i}
-                className="rounded-lg border border-slate-800 bg-slate-950/60 p-2.5 space-y-1"
+                className="rounded-md border border-white/[0.06] bg-[#161619] p-2.5 space-y-1"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-100">{fix.title}</span>
-                  <span
-                    className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ${
-                      fix.priority === 'high'
-                        ? 'bg-orange-500/20 text-orange-300'
-                        : fix.priority === 'medium'
-                          ? 'bg-sky-500/20 text-sky-300'
-                          : 'bg-slate-800 text-slate-400'
-                    }`}
-                  >
+                  <span className="text-xs font-medium text-zinc-100">{fix.title}</span>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-zinc-400 shrink-0">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        fix.priority === 'high'
+                          ? 'bg-rose-400'
+                          : fix.priority === 'medium'
+                            ? 'bg-amber-400'
+                            : 'bg-zinc-500'
+                      }`}
+                    />
                     {fix.priority}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">{fix.instruction}</p>
-                <div className="text-[10px] text-sky-400 font-mono">Rule: {fix.ruleRef}</div>
+                <p className="text-[11px] text-zinc-400 leading-relaxed">{fix.instruction}</p>
+                <div className="text-[10px] text-zinc-500 font-mono">Rule: {fix.ruleRef}</div>
               </div>
             ))}
           </div>
 
           {/* Strengths */}
           {report.strengths.length > 0 && (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3.5 space-y-1.5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                What’s Already Working Great
+            <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-3.5 space-y-1.5">
+              <h4 className="text-xs font-medium text-zinc-200">
+                What’s working well
               </h4>
               {report.strengths.map((s, idx) => (
-                <div key={idx} className="flex items-start gap-2 text-xs text-slate-300">
+                <div key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{s}</span>
+                  <span className="leading-relaxed">{s}</span>
                 </div>
               ))}
             </div>

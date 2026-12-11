@@ -159,7 +159,7 @@ export const CompanionChunkMap: React.FC<CompanionChunkMapProps> = ({
 
   return (
     <div className="space-y-2">
-      <div className="rounded-xl border border-slate-700/80 bg-[#0b1326] p-1.5 shadow-inner overflow-hidden">
+      <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-1.5 overflow-hidden">
         <svg
           viewBox={`0 0 ${svgW} ${svgH}`}
           className="w-full h-auto block select-none touch-manipulation"
@@ -583,33 +583,33 @@ export const CompanionChunkMap: React.FC<CompanionChunkMapProps> = ({
       </div>
 
       {/* Tap-to-Inspect Tile Readout */}
-      <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] flex flex-wrap items-center justify-between gap-1.5">
+      <div className="rounded-lg border border-white/[0.08] bg-[#121215] px-2.5 py-1.5 text-[11px] flex flex-wrap items-center justify-between gap-1.5">
         {inspectedDetails ? (
           <>
-            <div className="flex flex-wrap items-center gap-1.5 font-mono text-slate-200">
-              <span className="text-amber-300 font-bold">
+            <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-zinc-200">
+              <span className="text-white font-medium">
                 Tile ({inspectedDetails.x}, {inspectedDetails.y})
               </span>
-              <span className="text-slate-500">·</span>
-              <span className="text-sky-300 font-bold">Layer {inspectedDetails.layer}</span>
-              <span className="text-slate-500">·</span>
-              <span className="text-slate-400">
-                Chunk pos ({inspectedDetails.localX},{inspectedDetails.localY})
+              <span className="text-zinc-600">·</span>
+              <span className="text-zinc-300">Layer {inspectedDetails.layer}</span>
+              <span className="text-zinc-600">·</span>
+              <span className="text-zinc-500">
+                Chunk ({inspectedDetails.localX},{inspectedDetails.localY})
               </span>
             </div>
-            <div className="text-slate-300 truncate max-w-full">
+            <div className="text-zinc-300 truncate max-w-full">
               {inspectedDetails.beach && (
-                <span className="text-amber-300 font-semibold mr-1.5">Beach (Items only)</span>
+                <span className="text-amber-300 font-medium mr-1.5">Beach (Items only)</span>
               )}
               {inspectedDetails.water && (
-                <span className="text-cyan-300 font-semibold mr-1.5">
+                <span className="text-cyan-300 font-medium mr-1.5">
                   {inspectedDetails.water.kind === 'waterfall'
                     ? `Waterfall (${inspectedDetails.water.facing ?? 'S'})`
                     : 'River'}
                 </span>
               )}
               {inspectedDetails.path && (
-                <span className="text-orange-300 mr-1.5">
+                <span className="text-zinc-300 mr-1.5">
                   Path: {inspectedDetails.path.pathId}
                 </span>
               )}
@@ -621,8 +621,8 @@ export const CompanionChunkMap: React.FC<CompanionChunkMapProps> = ({
             </div>
           </>
         ) : (
-          <span className="text-slate-400">
-            Tap any tile on the grid to inspect exact coordinates, Layer (1–9), and item footprint.
+          <span className="text-zinc-500">
+            Tap any tile to inspect coordinates, Layer (1–9), and item footprint.
           </span>
         )}
       </div>

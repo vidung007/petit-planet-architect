@@ -7,9 +7,9 @@ import {
   Lightbulb,
   Loader2,
   Plus,
-  Sparkles,
   Trash2,
   Upload,
+  Wand2,
   X,
   Youtube,
 } from 'lucide-react';
@@ -24,34 +24,13 @@ interface ProTrickLibraryPanelProps {
   onDeleteTrick: (trickId: string) => void;
 }
 
-const CATEGORY_META: Record<
-  ProTrick['category'],
-  { label: string; badgeCls: string }
-> = {
-  waterfall: {
-    label: 'Waterfall',
-    badgeCls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
-  },
-  grounding: {
-    label: 'Grounding',
-    badgeCls: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-  },
-  botanical: {
-    label: 'Botanical',
-    badgeCls: 'bg-pink-500/15 text-pink-300 border-pink-500/35',
-  },
-  pathing: {
-    label: 'Pathing',
-    badgeCls: 'bg-orange-500/15 text-orange-300 border-orange-500/35',
-  },
-  lighting: {
-    label: 'Lighting',
-    badgeCls: 'bg-yellow-500/15 text-yellow-200 border-yellow-500/35',
-  },
-  chunk_load: {
-    label: 'Load / Edge',
-    badgeCls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
-  },
+const CATEGORY_META: Record<ProTrick['category'], { label: string }> = {
+  waterfall: { label: 'Waterfall' },
+  grounding: { label: 'Grounding' },
+  botanical: { label: 'Botanical' },
+  pathing: { label: 'Pathing' },
+  lighting: { label: 'Lighting' },
+  chunk_load: { label: 'Load' },
 };
 
 function parseTimestamp(str: string): number {
@@ -266,70 +245,69 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
   };
 
   return (
-    <div className="space-y-3.5">
-      {/* Header Explanation */}
-      <div className="rounded-xl border border-amber-400/35 bg-amber-950/20 p-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
-            <Lightbulb className="w-4 h-4 text-amber-400 shrink-0" />
-            Pro Builder Playbook ({activeCount}/{proTricks.length} Active)
+    <div className="space-y-4">
+      {/* Header Row */}
+      <div className="flex items-start justify-between gap-2 pb-3 border-b border-white/[0.06]">
+        <div>
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-100">
+            <Lightbulb className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+            Builder playbook
+            <span className="font-mono text-[11px] text-zinc-500 font-normal">
+              {activeCount}/{proTricks.length}
+            </span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <input
-              ref={importRef}
-              type="file"
-              accept=".json,application/json"
-              onChange={handleImportLibrary}
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => importRef.current?.click()}
-              className="flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer"
-              title="Import Pro Library JSON"
-            >
-              <Upload className="w-3 h-3 text-sky-400" /> Import
-            </button>
-            <button
-              type="button"
-              onClick={handleExportLibrary}
-              className="flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer"
-              title="Export Pro Library JSON"
-            >
-              <Download className="w-3 h-3 text-emerald-400" /> Export
-            </button>
-          </div>
+          <p className="text-[11px] text-zinc-500 mt-1 leading-relaxed">
+            Active rules are applied automatically to planet zoning, district generation, and detail passes.
+          </p>
         </div>
-        <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
-          Every checked trick below is automatically woven into <strong>Entire Planet ★</strong> zoning, every generated district, and <strong>Add Visual Weight ✨</strong> polish passes.
-        </p>
+        <div className="flex items-center gap-1 shrink-0">
+          <input
+            ref={importRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={handleImportLibrary}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => importRef.current?.click()}
+            className="flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-[#161619] hover:bg-[#222227] text-zinc-300 border border-white/[0.08] cursor-pointer"
+            title="Import Playbook JSON"
+          >
+            <Upload className="w-3 h-3" /> Import
+          </button>
+          <button
+            type="button"
+            onClick={handleExportLibrary}
+            className="flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-[#161619] hover:bg-[#222227] text-zinc-300 border border-white/[0.08] cursor-pointer"
+            title="Export Playbook JSON"
+          >
+            <Download className="w-3 h-3" /> Export
+          </button>
+        </div>
       </div>
 
-      {/* Add / Harvest Your Own Pro Builder Material */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/65 p-3 space-y-2.5">
-        <div className="text-[11px] font-bold text-slate-200">
-          Add or Harvest Your Pro Builder Tricks
-        </div>
-
-        <div className="grid grid-cols-3 gap-1 rounded-lg bg-slate-950/75 p-1 border border-slate-800">
+      {/* Add / Harvest Rules */}
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-3 gap-1 rounded-lg bg-[#161619] p-1 border border-white/[0.07]">
           <button
             type="button"
             onClick={() => setIngestMode('paste')}
-            className={`flex items-center justify-center gap-1 py-1.5 rounded-md text-[11px] font-bold transition cursor-pointer ${
+            className={`flex items-center justify-center gap-1 py-1.5 rounded-md text-[11px] font-medium transition cursor-pointer ${
               ingestMode === 'paste'
-                ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#26262b] text-white'
+                : 'text-zinc-500 hover:text-zinc-200'
             }`}
           >
-            <FileText className="w-3 h-3" /> Paste Tips
+            <FileText className="w-3 h-3" /> Notes
           </button>
           <button
             type="button"
             onClick={() => setIngestMode('youtube')}
-            className={`flex items-center justify-center gap-1 py-1.5 rounded-md text-[11px] font-bold transition cursor-pointer ${
+            className={`flex items-center justify-center gap-1 py-1.5 rounded-md text-[11px] font-medium transition cursor-pointer ${
               ingestMode === 'youtube'
-                ? 'bg-red-500/20 text-red-200 border border-red-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#26262b] text-white'
+                : 'text-zinc-500 hover:text-zinc-200'
             }`}
           >
             <Youtube className="w-3 h-3" /> YouTube
@@ -337,10 +315,10 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
           <button
             type="button"
             onClick={() => setIngestMode('screenshots')}
-            className={`flex items-center justify-center gap-1 py-1.5 rounded-md text-[11px] font-bold transition cursor-pointer ${
+            className={`flex items-center justify-center gap-1 py-1.5 rounded-md text-[11px] font-medium transition cursor-pointer ${
               ingestMode === 'screenshots'
-                ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#26262b] text-white'
+                : 'text-zinc-500 hover:text-zinc-200'
             }`}
           >
             <ImageIcon className="w-3 h-3" /> Images
@@ -353,18 +331,18 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
               rows={3}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
-              placeholder={`Paste 1 or many pro tips (one per line, or "Title: rule"), or paste raw notes/transcript to auto-structure with AI:\n• Sunken Pines: Place trees on Layer 1 behind Layer 2 cliffs so crowns look like lush hedges\n• Cliff Stepping: Wrap waterfall flanks with mossy boulders + lanterns`}
-              className="w-full rounded-lg bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:outline-none p-2 text-xs text-slate-100 placeholder-slate-500 resize-none leading-relaxed"
+              placeholder={`Paste tips (one per line, or "Title: rule"):\n• Sunken Pines: Place trees on Layer 1 behind Layer 2 cliffs for hedge depth`}
+              className="w-full rounded-lg bg-[#141417] border border-white/[0.1] focus:border-white/30 focus:outline-none p-2.5 text-xs text-zinc-100 placeholder-zinc-500 resize-none leading-relaxed"
             />
             <div className="grid grid-cols-2 gap-1.5">
               <select
                 value={pasteCategory}
                 onChange={(e) => setPasteCategory(e.target.value as ProTrick['category'])}
-                className="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-200"
+                className="rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs text-zinc-200"
               >
                 {(Object.keys(CATEGORY_META) as ProTrick['category'][]).map((cat) => (
-                  <option key={cat} value={cat}>
-                    Category: {CATEGORY_META[cat].label}
+                  <option key={cat} value={cat} className="bg-[#111113]">
+                    {CATEGORY_META[cat].label}
                   </option>
                 ))}
               </select>
@@ -372,8 +350,8 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
                 type="text"
                 value={sourceCreator}
                 onChange={(e) => setSourceCreator(e.target.value)}
-                placeholder="Creator / Source (optional)"
-                className="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100"
+                placeholder="Source (optional)"
+                className="rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-500"
               />
             </div>
             <div className="grid grid-cols-2 gap-1.5">
@@ -381,19 +359,18 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
                 type="button"
                 disabled={!pasteText.trim()}
                 onClick={handleQuickAddPastedLines}
-                className="flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 disabled:opacity-45 transition cursor-pointer"
+                className="flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-zinc-950 disabled:opacity-40 transition cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" /> Add Lines Instantly
+                <Plus className="w-3.5 h-3.5" /> Add Rules
               </button>
               <button
                 type="button"
                 disabled={busy || !pasteText.trim()}
                 onClick={() => void handleAiExtractTricks(true)}
-                className="flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 disabled:opacity-45 transition cursor-pointer"
-                title="Use AI to parse messy notes or video transcripts into clean categorized rules"
+                className="flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.09] disabled:opacity-40 transition cursor-pointer"
               >
-                {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-                AI Clean & Categorize
+                {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wand2 className="w-3.5 h-3.5 text-zinc-400" />}
+                Structure with AI
               </button>
             </div>
           </div>
@@ -405,8 +382,8 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
               type="url"
               value={youtubeUrl}
               onChange={(e) => setYoutubeUrl(e.target.value)}
-              placeholder="https://www.youtube.com/watch?v=... (Learns tricks without changing your map!)"
-              className="w-full rounded-lg bg-slate-950/85 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-100 focus:border-sky-400 focus:outline-none"
+              placeholder="https://www.youtube.com/watch?v=..."
+              className="w-full rounded-lg bg-[#141417] border border-white/[0.1] px-2.5 py-2 text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:border-white/30 focus:outline-none"
             />
             <div className="grid grid-cols-3 gap-1.5">
               <input
@@ -414,31 +391,31 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
                 value={startStr}
                 onChange={(e) => setStartStr(e.target.value)}
                 placeholder="Start 0:00"
-                className="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs font-mono text-slate-100"
+                className="rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs font-mono text-zinc-100"
               />
               <input
                 type="text"
                 value={endStr}
                 onChange={(e) => setEndStr(e.target.value)}
                 placeholder="End 1:00"
-                className="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs font-mono text-slate-100"
+                className="rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs font-mono text-zinc-100"
               />
               <input
                 type="text"
                 value={sourceCreator}
                 onChange={(e) => setSourceCreator(e.target.value)}
-                placeholder="@Creator"
-                className="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs text-slate-100"
+                placeholder="@creator"
+                className="rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-500"
               />
             </div>
             <button
               type="button"
               disabled={busy || !youtubeUrl.trim()}
               onClick={() => void handleAiExtractTricks(false)}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 disabled:opacity-45 transition cursor-pointer"
+              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-zinc-950 disabled:opacity-40 transition cursor-pointer"
             >
-              {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-              {busy ? 'Harvesting Pro Tricks…' : 'Harvest Pro Tricks From Video (~10s)'}
+              {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wand2 className="w-3.5 h-3.5" />}
+              {busy ? 'Extracting rules...' : 'Extract rules from video'}
             </button>
           </div>
         )}
@@ -456,12 +433,12 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
             {screenshots.length > 0 && (
               <div className="grid grid-cols-2 gap-1.5">
                 {screenshots.map((src, idx) => (
-                  <div key={idx} className="relative rounded-lg overflow-hidden border border-slate-700">
-                    <img src={src} alt={`Pro ref ${idx + 1}`} className="w-full h-20 object-cover" />
+                  <div key={idx} className="relative rounded-lg overflow-hidden border border-white/[0.1]">
+                    <img src={src} alt={`Reference ${idx + 1}`} className="w-full h-20 object-cover" />
                     <button
                       type="button"
                       onClick={() => setScreenshots((prev) => prev.filter((_, i) => i !== idx))}
-                      className="absolute top-1 right-1 p-0.5 rounded-full bg-slate-950/85 text-slate-200 hover:text-red-300 cursor-pointer"
+                      className="absolute top-1 right-1 p-0.5 rounded-full bg-black/80 text-zinc-200 hover:text-white cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -474,54 +451,54 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => imgRef.current?.click()}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.09] cursor-pointer"
                 >
-                  <Upload className="w-3.5 h-3.5 text-sky-400" />
-                  Add Images ({screenshots.length}/4)
+                  <Upload className="w-3.5 h-3.5 text-zinc-400" />
+                  Add images ({screenshots.length}/4)
                 </button>
               )}
               <input
                 type="text"
                 value={sourceCreator}
                 onChange={(e) => setSourceCreator(e.target.value)}
-                placeholder="Creator / Source"
-                className="w-32 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs text-slate-100"
+                placeholder="Source"
+                className="w-28 rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-500"
               />
             </div>
             <button
               type="button"
               disabled={busy || screenshots.length === 0}
               onClick={() => void handleAiExtractTricks(false)}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 disabled:opacity-45 transition cursor-pointer"
+              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-zinc-950 disabled:opacity-40 transition cursor-pointer"
             >
-              {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-              {busy ? 'Extracting Techniques…' : 'Harvest Pro Tricks From Screenshots'}
+              {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wand2 className="w-3.5 h-3.5" />}
+              {busy ? 'Extracting...' : 'Extract rules from images'}
             </button>
           </div>
         )}
 
         {statusMsg && (
-          <div className="rounded-lg bg-emerald-500/15 border border-emerald-500/40 p-2 text-[11px] text-emerald-200">
+          <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/25 p-2 text-xs text-emerald-200">
             {statusMsg}
           </div>
         )}
         {errorMsg && (
-          <div className="rounded-lg bg-red-950/50 border border-red-500/40 p-2 text-[11px] text-red-200">
+          <div className="rounded-lg bg-rose-500/10 border border-rose-500/25 p-2 text-xs text-rose-200">
             {errorMsg}
           </div>
         )}
       </div>
 
-      {/* Category Filter + Enable All / None Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5">
+      {/* Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-1.5 pt-3 border-t border-white/[0.06]">
         <div className="flex flex-wrap gap-1">
           <button
             type="button"
             onClick={() => setFilterCat('all')}
-            className={`px-2 py-0.5 rounded-md text-[10px] font-bold border cursor-pointer ${
+            className={`px-2 py-0.5 rounded-md text-[11px] font-medium cursor-pointer transition ${
               filterCat === 'all'
-                ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
-                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+                ? 'bg-white text-zinc-950'
+                : 'bg-white/[0.05] text-zinc-400 hover:text-zinc-200'
             }`}
           >
             All ({proTricks.length})
@@ -534,78 +511,71 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => setFilterCat(cat)}
-                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border cursor-pointer ${
+                className={`px-2 py-0.5 rounded-md text-[11px] font-medium cursor-pointer transition ${
                   filterCat === cat
-                    ? CATEGORY_META[cat].badgeCls
-                    : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+                    ? 'bg-white text-zinc-950'
+                    : 'bg-white/[0.05] text-zinc-400 hover:text-zinc-200'
                 }`}
               >
-                {CATEGORY_META[cat].label} ({count})
+                {CATEGORY_META[cat].label}
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-1.5 text-[10px]">
+        <div className="flex items-center gap-2 text-[11px]">
           <button
             type="button"
             onClick={() => onSetAllTricksEnabled(true)}
-            className="text-sky-300 hover:underline cursor-pointer"
+            className="text-zinc-300 hover:text-white cursor-pointer"
           >
-            Enable All
+            All on
           </button>
-          <span className="text-slate-600">·</span>
           <button
             type="button"
             onClick={() => onSetAllTricksEnabled(false)}
-            className="text-slate-400 hover:underline cursor-pointer"
+            className="text-zinc-500 hover:text-zinc-300 cursor-pointer"
           >
-            Mute All
+            Mute
           </button>
         </div>
       </div>
 
-      {/* Active Trick Cards */}
-      <div className="space-y-1.5">
+      {/* Playbook Rules List */}
+      <div className="rounded-lg border border-white/[0.07] bg-[#121215] divide-y divide-white/[0.05] overflow-hidden">
         {visibleTricks.map((trick) => {
           const meta = CATEGORY_META[trick.category] ?? CATEGORY_META.grounding;
           return (
             <div
               key={trick.id}
-              className={`rounded-xl border p-2.5 transition flex items-start gap-2.5 ${
-                trick.enabled
-                  ? 'bg-sky-500/10 border-sky-500/35 text-slate-100'
-                  : 'bg-slate-950/45 border-slate-800/80 text-slate-500'
+              className={`p-3 transition flex items-start gap-2.5 ${
+                trick.enabled ? 'text-zinc-100' : 'text-zinc-500 opacity-60'
               }`}
             >
               <button
                 type="button"
                 onClick={() => onToggleTrick(trick.id)}
-                className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center border shrink-0 cursor-pointer ${
+                className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center border shrink-0 cursor-pointer transition ${
                   trick.enabled
-                    ? 'bg-sky-400 border-sky-300 text-slate-950'
-                    : 'border-slate-700 bg-slate-900'
+                    ? 'bg-white border-white text-zinc-950'
+                    : 'border-white/20 bg-transparent'
                 }`}
-                title={trick.enabled ? 'Disable trick' : 'Enable trick'}
+                title={trick.enabled ? 'Disable rule' : 'Enable rule'}
               >
                 {trick.enabled && <Check className="w-3 h-3" />}
               </button>
 
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-bold leading-snug">{trick.title}</span>
-                  <span
-                    className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border ${meta.badgeCls}`}
-                  >
+                  <span className="text-xs font-medium leading-snug">{trick.title}</span>
+                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/[0.06] text-zinc-400">
                     {meta.label}
                   </span>
                   {trick.sourceCreator && (
-                    <span className="text-[10px] text-slate-400">
-                      · {trick.sourceCreator}
-                    </span>
+                    <span className="text-[10px] text-zinc-500">· {trick.sourceCreator}</span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-300/90 mt-1 leading-relaxed">
+                <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
                   {trick.description}
                 </p>
               </div>
@@ -613,8 +583,8 @@ export const ProTrickLibraryPanel: React.FC<ProTrickLibraryPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onDeleteTrick(trick.id)}
-                className="p-1 text-slate-500 hover:text-red-300 transition shrink-0 cursor-pointer"
-                title="Remove trick from library"
+                className="p-1 text-zinc-600 hover:text-rose-300 transition shrink-0 cursor-pointer"
+                title="Delete rule"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>

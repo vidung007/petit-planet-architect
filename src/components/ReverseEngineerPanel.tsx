@@ -8,7 +8,6 @@ import {
   Image as ImageIcon,
   Lightbulb,
   Loader2,
-  Sparkles,
   Upload,
   Wand2,
   X,
@@ -67,10 +66,10 @@ function parseTimestamp(str: string): number {
 }
 
 const FPS_OPTIONS = [
-  { fps: 0.2, label: '0.2 FPS', hint: '1 frame / 5s · Ultra-cheap' },
-  { fps: 0.25, label: '0.25 FPS ★', hint: '1 frame / 4s · Best value' },
-  { fps: 0.5, label: '0.5 FPS', hint: '1 frame / 2s · Detailed' },
-  { fps: 1.0, label: '1.0 FPS', hint: '1 frame / 1s · Max detail' },
+  { fps: 0.2, label: '0.2 fps', hint: '1 frame / 5s · Lowest cost' },
+  { fps: 0.25, label: '0.25 fps', hint: '1 frame / 4s · Recommended' },
+  { fps: 0.5, label: '0.5 fps', hint: '1 frame / 2s · Detailed' },
+  { fps: 1.0, label: '1.0 fps', hint: '1 frame / 1s · Maximum detail' },
 ];
 
 export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
@@ -192,154 +191,125 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Header Explanation */}
-      <div className="rounded-xl border border-sky-500/30 bg-sky-950/20 p-3.5">
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-100">
-          <Film className="w-4 h-4 text-sky-400" />
-          Steal This YouTuber’s Build (Video / Screenshot → Blueprint)
+      <div className="pb-3 border-b border-white/[0.06]">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-100">
+          <Film className="w-3.5 h-3.5 text-zinc-400" />
+          Reverse-engineer from reference
         </div>
-        <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-          Paste a public YouTube tour link (natively read by Gemini with credit-saving clip trimming) or upload 1–4 screenshots to reverse-engineer a buildable blueprint, LEGO manual, and pro tricks.
+        <p className="text-[11px] text-zinc-500 mt-1 leading-relaxed">
+          Convert a public YouTube showcase clip or 1–4 screenshots into a buildable blueprint and extract reusable techniques.
         </p>
       </div>
 
-      {/* Source Toggle: YouTube URL vs Screenshots */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/65 p-3.5 space-y-3">
-        <div className="grid grid-cols-2 gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-slate-800">
+      {/* Source Toggle */}
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-1 bg-[#161619] p-1 rounded-lg border border-white/[0.07]">
           <button
             type="button"
             onClick={() => setSourceTab('youtube')}
-            className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
               sourceTab === 'youtube'
-                ? 'bg-red-500/20 text-red-200 border border-red-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#26262b] text-white'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <Youtube className="w-3.5 h-3.5" />
-            YouTube URL (Gemini)
+            YouTube URL
           </button>
           <button
             type="button"
             onClick={() => setSourceTab('screenshots')}
-            className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
               sourceTab === 'screenshots'
-                ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#26262b] text-white'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
-            Screenshots (1–4 · Cheap)
+            Screenshots (1–4)
           </button>
         </div>
 
         {sourceTab === 'youtube' ? (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <div>
-              <label className="text-[11px] font-semibold text-slate-300 block mb-1">
-                Public YouTube URL (watch, youtu.be, or Shorts)
+              <label className="text-[11px] font-medium text-zinc-400 block mb-1">
+                Video link
               </label>
               <input
                 type="url"
                 value={youtubeUrl}
                 onChange={(e) => setYoutubeUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 text-xs font-mono text-slate-100 focus:border-sky-400 focus:outline-none"
+                className="w-full rounded-lg bg-[#141417] border border-white/[0.1] px-3 py-2 text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:border-white/30 focus:outline-none"
               />
             </div>
 
             {ytId && (
-              <div className="rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 flex items-center gap-3 p-2">
+              <div className="rounded-lg overflow-hidden border border-white/[0.08] bg-[#141417] flex items-center gap-3 p-2">
                 <img
                   src={`https://img.youtube.com/vi/${ytId}/mqdefault.jpg`}
-                  alt="YouTube preview thumbnail"
-                  className="w-28 h-16 object-cover rounded-lg shrink-0"
+                  alt="YouTube preview"
+                  className="w-24 h-14 object-cover rounded shrink-0"
                 />
                 <div className="min-w-0 text-xs">
-                  <div className="text-emerald-300 font-semibold">Valid YouTube Video Detected</div>
-                  <div className="font-mono text-[10px] text-slate-400 truncate">ID: {ytId}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
-                    Trim to just the showcase/tour window below to save ~95% of video tokens.
-                  </div>
+                  <div className="text-zinc-100 font-medium">Video detected</div>
+                  <div className="font-mono text-[10px] text-zinc-500 truncate">{ytId}</div>
                 </div>
               </div>
             )}
 
-            {/* Credit-Saving Clip Trimmer & FPS Picker */}
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-2.5">
-              <div className="grid grid-cols-2 gap-2.5">
+            <div className="rounded-lg border border-white/[0.07] bg-[#121215] p-3 space-y-2.5">
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[10px] uppercase tracking-wider text-slate-400 block mb-1">
-                    Clip Start (MM:SS)
-                  </label>
+                  <label className="text-[10px] text-zinc-500 block mb-1">Start (MM:SS)</label>
                   <input
                     type="text"
                     value={startStr}
                     onChange={(e) => setStartStr(e.target.value)}
-                    className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-100"
+                    className="w-full rounded-md bg-[#18181c] border border-white/[0.09] px-2.5 py-1.5 text-xs font-mono text-zinc-100"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] uppercase tracking-wider text-slate-400 block mb-1">
-                    Clip End (MM:SS)
-                  </label>
+                  <label className="text-[10px] text-zinc-500 block mb-1">End (MM:SS)</label>
                   <input
                     type="text"
                     value={endStr}
                     onChange={(e) => setEndStr(e.target.value)}
-                    className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-100"
+                    className="w-full rounded-md bg-[#18181c] border border-white/[0.09] px-2.5 py-1.5 text-xs font-mono text-zinc-100"
                   />
                 </div>
               </div>
 
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-400 mb-1">
-                  Frame Sampling Rate (Controls Credit Cost)
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                  {FPS_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.fps}
-                      type="button"
-                      onClick={() => setFps(opt.fps)}
-                      title={opt.hint}
-                      className={`py-1.5 px-1.5 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
-                        fps === opt.fps
-                          ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
+              <div className="grid grid-cols-4 gap-1">
+                {FPS_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.fps}
+                    type="button"
+                    onClick={() => setFps(opt.fps)}
+                    title={opt.hint}
+                    className={`py-1 rounded-md text-[10px] font-mono font-medium border transition cursor-pointer ${
+                      fps === opt.fps
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-[#18181c] border-white/[0.07] text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
               </div>
 
-              {/* Live Token Cost Estimator */}
-              <div
-                className={`rounded-lg border px-2.5 py-2 text-[11px] flex items-center justify-between gap-2 ${
-                  tokenEstimate.level === 'low'
-                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                    : tokenEstimate.level === 'medium'
-                      ? 'bg-amber-500/10 border-amber-500/35 text-amber-200'
-                      : 'bg-red-500/15 border-red-500/40 text-red-200'
-                }`}
-              >
-                <div className="flex items-center gap-1.5">
-                  {tokenEstimate.level === 'high' && <AlertTriangle className="w-3.5 h-3.5 shrink-0" />}
-                  <span>
-                    Est. video cost:{' '}
-                    <strong className="font-mono">
-                      ~{tokenEstimate.estTokens.toLocaleString()} tokens
-                    </strong>{' '}
-                    ({tokenEstimate.duration}s · ~{tokenEstimate.frames} frames)
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] uppercase font-bold">
-                  {tokenEstimate.level === 'low'
-                    ? 'Tiny'
-                    : tokenEstimate.level === 'medium'
-                      ? 'Moderate'
-                      : 'Heavy — Trim!'}
+              <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-1 border-t border-white/[0.06]">
+                <span className="flex items-center gap-1.5">
+                  {tokenEstimate.level === 'high' && <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
+                  Est. <span className="font-mono text-zinc-200">~{tokenEstimate.estTokens.toLocaleString()}</span> tokens ({tokenEstimate.duration}s)
+                </span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    tokenEstimate.level === 'high' ? 'text-amber-400' : 'text-zinc-500'
+                  }`}
+                >
+                  {tokenEstimate.level === 'low' ? 'Light' : tokenEstimate.level === 'medium' ? 'Medium' : 'Trim clip'}
                 </span>
               </div>
             </div>
@@ -357,17 +327,12 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
             {screenshots.length > 0 && (
               <div className="grid grid-cols-2 gap-2">
                 {screenshots.map((src, idx) => (
-                  <div
-                    key={idx}
-                    className="relative rounded-lg overflow-hidden border border-slate-700"
-                  >
+                  <div key={idx} className="relative rounded-lg overflow-hidden border border-white/[0.1]">
                     <img src={src} alt={`Reference ${idx + 1}`} className="w-full h-24 object-cover" />
                     <button
                       type="button"
-                      onClick={() =>
-                        setScreenshots((prev) => prev.filter((_, i) => i !== idx))
-                      }
-                      className="absolute top-1 right-1 p-1 rounded-full bg-slate-950/85 text-slate-200 hover:text-red-300 cursor-pointer"
+                      onClick={() => setScreenshots((prev) => prev.filter((_, i) => i !== idx))}
+                      className="absolute top-1 right-1 p-1 rounded-full bg-black/80 text-zinc-200 hover:text-white cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -379,76 +344,64 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="w-full rounded-xl border-2 border-dashed border-slate-700 hover:border-sky-400/60 bg-slate-950/50 py-5 flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-sky-300 transition cursor-pointer"
+                className="w-full rounded-lg border border-dashed border-white/[0.15] hover:border-white/35 bg-[#121215] py-5 flex flex-col items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200 transition cursor-pointer"
               >
                 <Upload className="w-4 h-4" />
-                <span className="text-xs font-semibold">
-                  Upload Creator Screenshots ({screenshots.length}/4)
-                </span>
-                <span className="text-[10px] text-slate-500">
-                  ~258 tokens per screenshot · Works with both Gemini & Claude
-                </span>
+                <span className="text-xs font-medium">Upload screenshots ({screenshots.length}/4)</span>
+                <span className="text-[10px] text-zinc-500">Works with Gemini and Claude</span>
               </button>
             )}
           </div>
         )}
 
-        {/* Analysis Mode + Target Tier + Attribution */}
-        <div className="grid grid-cols-2 gap-2 pt-1">
+        {/* Analysis Mode */}
+        <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setAnalysisMode('style_inspired')}
-            className={`text-left p-2.5 rounded-xl border transition cursor-pointer ${
+            className={`text-left p-2.5 rounded-lg border transition cursor-pointer ${
               analysisMode === 'style_inspired'
-                ? 'bg-sky-500/15 border-sky-400/60 text-slate-100'
-                : 'bg-slate-950/50 border-slate-800 text-slate-400'
+                ? 'bg-[#18181c] border-white/25 text-white'
+                : 'bg-[#121215] border-white/[0.07] text-zinc-400'
             }`}
           >
-            <div className="text-[11px] font-bold">Style-Inspired ★</div>
-            <div className="text-[10px] text-slate-400 mt-0.5">
-              Best for angled tours or non-Petit Planet inspiration
-            </div>
+            <div className="text-xs font-medium">Style adaptation</div>
+            <div className="text-[10px] text-zinc-500 mt-0.5">Angled tours &amp; inspiration</div>
           </button>
           <button
             type="button"
             onClick={() => setAnalysisMode('exact_overhead')}
-            className={`text-left p-2.5 rounded-xl border transition cursor-pointer ${
+            className={`text-left p-2.5 rounded-lg border transition cursor-pointer ${
               analysisMode === 'exact_overhead'
-                ? 'bg-sky-500/15 border-sky-400/60 text-slate-100'
-                : 'bg-slate-950/50 border-slate-800 text-slate-400'
+                ? 'bg-[#18181c] border-white/25 text-white'
+                : 'bg-[#121215] border-white/[0.07] text-zinc-400'
             }`}
           >
-            <div className="text-[11px] font-bold">Exact Overhead Trace</div>
-            <div className="text-[10px] text-slate-400 mt-0.5">
-              Best when clip shows Planet Maker top-down grid
-            </div>
+            <div className="text-xs font-medium">Overhead trace</div>
+            <div className="text-[10px] text-zinc-500 mt-0.5">Top-down grid shots</div>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-slate-400 block mb-1">
-              Creator Credit (Optional)
-            </label>
+            <label className="text-[10px] text-zinc-500 block mb-1">Creator credit</label>
             <input
               type="text"
               value={creatorName}
               onChange={(e) => setCreatorName(e.target.value)}
-              placeholder="e.g., @CozyBuilderYT"
-              className="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100"
+              placeholder="@creator"
+              className="w-full rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-500"
             />
           </div>
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-slate-400 block mb-1">
-              Target Progression Tier
-            </label>
+            <label className="text-[10px] text-zinc-500 block mb-1">Target tier</label>
             <select
               value={tier}
               onChange={(e) => setTier(e.target.value as ProgressionTier)}
-              className="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100"
+              className="w-full rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs text-zinc-100"
             >
               {PETIT_PLANET_PACK.tiers.map((t) => (
-                <option key={t.id} value={t.id}>
+                <option key={t.id} value={t.id} className="bg-[#111113]">
                   {t.label}
                 </option>
               ))}
@@ -457,15 +410,13 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
         </div>
 
         <div>
-          <label className="text-[10px] uppercase tracking-wider text-slate-400 block mb-1">
-            Optional Focus / Twist
-          </label>
+          <label className="text-[10px] text-zinc-500 block mb-1">Optional focus or twist</label>
           <input
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="e.g., Focus on the tiered waterfall entrance and adapt for winter snow"
-            className="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100"
+            placeholder="e.g., Focus on the tiered waterfall entrance"
+            className="w-full rounded-lg bg-[#141417] border border-white/[0.09] px-2.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-500"
           />
         </div>
 
@@ -473,43 +424,42 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
           type="button"
           disabled={!canSubmit}
           onClick={handleRunReverseEngineer}
-          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 disabled:opacity-45 transition cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-200 text-zinc-950 disabled:opacity-40 transition cursor-pointer"
         >
           {loading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Analyzing Build & Validating Rules…
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              Analyzing reference...
             </>
           ) : (
             <>
-              <Wand2 className="w-4 h-4" />
-              Reverse-Engineer Into Buildable Blueprint
+              <Wand2 className="w-3.5 h-3.5" />
+              Convert to blueprint
             </>
           )}
         </button>
 
         {statusMsg && (
-          <div className="rounded-lg bg-emerald-500/15 border border-emerald-500/40 p-2.5 text-xs text-emerald-200 flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 shrink-0 text-emerald-400" />
+          <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/25 p-2.5 text-xs text-emerald-200">
             {statusMsg}
           </div>
         )}
         {errorMsg && (
-          <div className="rounded-lg bg-red-950/50 border border-red-500/40 p-2.5 text-xs text-red-200">
+          <div className="rounded-lg bg-rose-500/10 border border-rose-500/25 p-2.5 text-xs text-rose-200">
             {errorMsg}
           </div>
         )}
       </div>
 
-      {/* Extracted Creator Attribution & Pro Tricks Card (if active plan was reverse-engineered) */}
+      {/* Extracted Attribution & Techniques */}
       {currentPlan.creatorAttribution && (
-        <div className="rounded-xl border border-amber-400/35 bg-amber-950/20 p-3.5 space-y-2.5">
+        <div className="rounded-lg border border-white/[0.09] bg-[#121215] p-3.5 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <div className="text-[10px] font-mono uppercase text-amber-300">
-                Reverse-Engineered Attribution · {currentPlan.creatorAttribution.clipWindow}
+              <div className="text-[10px] font-mono text-zinc-500">
+                {currentPlan.creatorAttribution.clipWindow}
               </div>
-              <h4 className="text-xs font-bold text-slate-100">
+              <h4 className="text-xs font-semibold text-zinc-100">
                 Inspired by {currentPlan.creatorAttribution.creatorName}
               </h4>
             </div>
@@ -518,17 +468,17 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
                 href={currentPlan.creatorAttribution.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-[11px] font-semibold text-sky-300 hover:text-sky-200"
+                className="flex items-center gap-1 text-[11px] font-medium text-zinc-300 hover:text-white"
               >
                 Source <ExternalLink className="w-3 h-3" />
               </a>
             )}
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2 pt-2 border-t border-white/[0.06]">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200">
-                <Lightbulb className="w-3.5 h-3.5" />
-                Pro Tricks Extracted From This Build
+              <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-200">
+                <Lightbulb className="w-3.5 h-3.5 text-zinc-400" />
+                Extracted techniques
               </div>
               <button
                 type="button"
@@ -541,17 +491,17 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
                   });
                   setSavedTrickIndices(new Set(tricks.map((_, idx) => idx)));
                 }}
-                className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 cursor-pointer"
+                className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.08] hover:bg-white/[0.14] text-zinc-100 cursor-pointer"
               >
-                <BookmarkPlus className="w-3 h-3" /> Save All to Library
+                <BookmarkPlus className="w-3 h-3" /> Save all
               </button>
             </div>
-            <ul className="space-y-1.5 text-xs text-slate-300">
+            <ul className="space-y-1.5 text-xs text-zinc-400">
               {currentPlan.creatorAttribution.reverseEngineeredTricks.map((trick, idx) => {
                 const isSaved = savedTrickIndices.has(idx);
                 return (
                   <li key={idx} className="flex items-start justify-between gap-2">
-                    <span>• {trick}</span>
+                    <span className="leading-relaxed">— {trick}</span>
                     <button
                       type="button"
                       disabled={isSaved}
@@ -559,15 +509,14 @@ export const ReverseEngineerPanel: React.FC<ReverseEngineerPanelProps> = ({
                         onSaveTrickToLibrary(trick, currentPlan.creatorAttribution?.creatorName);
                         setSavedTrickIndices((prev) => new Set(prev).add(idx));
                       }}
-                      className={`shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border cursor-pointer ${
+                      className={`shrink-0 flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium border cursor-pointer ${
                         isSaved
-                          ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
-                          : 'bg-slate-900 hover:bg-slate-800 border-amber-400/40 text-amber-200'
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                          : 'bg-[#18181c] hover:bg-[#222227] border-white/[0.09] text-zinc-200'
                       }`}
-                      title="Save this human master builder trick to your permanent Pro Trick Library"
                     >
                       {isSaved ? <Check className="w-3 h-3" /> : <BookmarkPlus className="w-3 h-3" />}
-                      {isSaved ? 'Saved' : 'Save Trick'}
+                      {isSaved ? 'Saved' : 'Save'}
                     </button>
                   </li>
                 );

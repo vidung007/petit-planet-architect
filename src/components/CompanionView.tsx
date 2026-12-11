@@ -9,12 +9,12 @@ import {
   Focus,
   Globe,
   Layers,
+  Lightbulb,
   ListChecks,
   Package,
   Radio,
   RotateCw,
   Snowflake,
-  Sparkles,
   Sun,
   Wifi,
   WifiOff,
@@ -40,12 +40,12 @@ const PATH_TOOL_LABEL: Record<PathToolHotkey, string> = {
   '4': '[4] Quick Move',
 };
 
-const MODE_BADGE: Record<string, string> = {
-  prep: 'bg-slate-700/80 text-slate-100 border-slate-500/50',
-  terrain_water: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50',
-  terrain_cliff: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
-  path: 'bg-amber-500/20 text-amber-200 border-amber-400/50',
-  items: 'bg-sky-500/20 text-sky-200 border-sky-400/50',
+const MODE_DOT: Record<string, string> = {
+  prep: 'bg-zinc-400',
+  terrain_water: 'bg-cyan-400',
+  terrain_cliff: 'bg-emerald-400',
+  path: 'bg-amber-400',
+  items: 'bg-zinc-200',
 };
 
 function makeFallbackSnapshot(): CompanionSnapshot {
@@ -272,32 +272,33 @@ export const CompanionView: React.FC = () => {
   const isCurrentDone = currentEntry ? completedSet.has(currentEntry.step.id) : false;
 
   return (
-    <div className="min-h-screen bg-[#070d1c] text-slate-100 flex flex-col pb-24">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col pb-24">
       {/* Compact Live-Synced Companion Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-slate-800/90 bg-[#090f20]/95 backdrop-blur-md px-3 py-2">
+      <header className="sticky top-0 z-20 border-b border-white/[0.08] bg-[#0e0e11]/95 backdrop-blur-md px-3 py-2.5">
         <div className="max-w-lg mx-auto flex items-center justify-between gap-2">
-          <div className="min-w-0 flex items-center gap-2">
+          <div className="min-w-0 flex items-center gap-2.5">
             <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
-                connected
-                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-                  : 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-              }`}
+              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-[#161619] border border-white/[0.08] text-zinc-200 shrink-0"
               title={
                 connected
                   ? 'Live synced with Petit Planet Architect Studio'
                   : 'Reconnecting to Studio…'
               }
             >
-              {connected ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  connected ? 'bg-emerald-400' : 'bg-amber-400'
+                }`}
+              />
+              {connected ? <Wifi className="w-3 h-3 text-zinc-400" /> : <WifiOff className="w-3 h-3 text-amber-400" />}
               {connected ? 'LIVE' : 'OFFLINE'}
             </span>
             <div className="min-w-0">
-              <h1 className="text-xs font-extrabold text-slate-100 truncate">
+              <h1 className="text-xs font-semibold text-zinc-100 truncate">
                 {snapshot.plan.title}
               </h1>
-              <div className="text-[10px] text-slate-400 font-mono truncate">
-                {viewport.worldLabel} · {completedCount}/{flatSteps.length} done ({pct}%)
+              <div className="text-[10px] text-zinc-500 font-mono tabular-nums truncate">
+                {viewport.worldLabel} · {completedCount}/{flatSteps.length} ({pct}%)
               </div>
             </div>
           </div>
@@ -311,29 +312,29 @@ export const CompanionView: React.FC = () => {
                   season: snapshot.season === 'meadow' ? 'winter' : 'meadow',
                 })
               }
-              className="p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:border-sky-400/50 cursor-pointer"
+              className="p-1.5 rounded-lg bg-[#161619] border border-white/[0.08] text-zinc-300 hover:text-white transition cursor-pointer"
               title="Toggle Meadow / Winter Snow palette"
             >
               {snapshot.season === 'winter' ? (
-                <Snowflake className="w-3.5 h-3.5 text-sky-300" />
+                <Snowflake className="w-3.5 h-3.5 text-zinc-200" />
               ) : (
-                <Sun className="w-3.5 h-3.5 text-amber-300" />
+                <Sun className="w-3.5 h-3.5 text-zinc-300" />
               )}
             </button>
             <button
               type="button"
               onClick={() => void toggleWakeLock()}
-              className={`px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition cursor-pointer inline-flex items-center gap-1.5 ${
                 wakeLocked
-                  ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.65)]'
-                  : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-400/50'
+                  ? 'bg-amber-400 text-zinc-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.45)]'
+                  : 'bg-[#161619] text-zinc-300 border-white/[0.08] hover:border-white/[0.18]'
               }`}
               title="Keep phone screen awake while building"
             >
               {wakeLocked ? (
-                <span className="w-2 h-2 rounded-full bg-slate-950 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 animate-pulse" />
               ) : (
-                <Radio className="w-3 h-3 text-slate-400" />
+                <Radio className="w-3 h-3 text-zinc-500" />
               )}
               {wakeLocked ? 'Awake ON' : 'Wake'}
             </button>
@@ -341,9 +342,9 @@ export const CompanionView: React.FC = () => {
         </div>
 
         {/* Progress Bar */}
-        <div className="max-w-lg mx-auto mt-1.5 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+        <div className="max-w-lg mx-auto mt-2 h-1 rounded-full bg-white/[0.08] overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300"
+            className="h-full bg-white transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -353,17 +354,17 @@ export const CompanionView: React.FC = () => {
       <main className="flex-1 w-full max-w-lg mx-auto px-3 py-3 space-y-3">
         {wakeNotice && (
           <div
-            className={`rounded-xl border px-3 py-2 text-[11px] flex items-center justify-between gap-2 ${
+            className={`rounded-lg border px-3 py-2 text-[11px] flex items-center justify-between gap-2 ${
               wakeLocked
-                ? 'border-amber-400/50 bg-amber-500/15 text-amber-100'
-                : 'border-red-500/40 bg-red-950/35 text-red-200'
+                ? 'border-amber-500/30 bg-amber-500/10 text-amber-100'
+                : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
             }`}
           >
             <span>{wakeNotice}</span>
             <button
               type="button"
               onClick={() => setWakeNotice(null)}
-              className="text-[10px] font-bold underline shrink-0 cursor-pointer"
+              className="text-[10px] font-medium underline shrink-0 cursor-pointer"
             >
               OK
             </button>
@@ -371,8 +372,8 @@ export const CompanionView: React.FC = () => {
         )}
 
         {!hasServerState && (
-          <div className="rounded-xl border border-amber-500/35 bg-amber-950/25 px-3 py-2 text-[11px] text-amber-200">
-            Waiting for Desktop Studio to push your active planet… Showing starter Sanctuary preview until Studio connects.
+          <div className="rounded-lg border border-white/[0.08] bg-[#121215] px-3 py-2 text-[11px] text-zinc-400">
+            Waiting for Desktop Studio to sync your active planet… Showing starter Sanctuary preview until connected.
           </div>
         )}
 
@@ -382,23 +383,23 @@ export const CompanionView: React.FC = () => {
             <button
               type="button"
               onClick={() => dispatchAction({ type: 'select_chunk', focusedChunk: 'auto' })}
-              className={`px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+              className={`px-2 py-1 rounded-md text-[11px] font-medium border transition cursor-pointer ${
                 snapshot.focusedChunk === 'auto'
-                  ? 'bg-sky-500/25 text-sky-200 border-sky-400/60'
-                  : 'bg-slate-900 text-slate-400 border-slate-800'
+                  ? 'bg-white text-zinc-950 border-white'
+                  : 'bg-[#121215] text-zinc-400 border-white/[0.07] hover:text-zinc-200'
               }`}
             >
-              Auto ★
+              Auto
             </button>
             {chunkWindows.map((cw) => (
               <button
                 key={cw.key}
                 type="button"
                 onClick={() => dispatchAction({ type: 'select_chunk', focusedChunk: cw.key })}
-                className={`px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border cursor-pointer ${
+                className={`px-2 py-1 rounded-md text-[11px] font-mono font-medium border transition cursor-pointer ${
                   snapshot.focusedChunk === cw.key
-                    ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/60'
-                    : 'bg-slate-900 text-slate-400 border-slate-800'
+                    ? 'bg-[#26262b] text-white border-white/25'
+                    : 'bg-[#121215] text-zinc-400 border-white/[0.07] hover:text-zinc-200'
                 }`}
               >
                 {cw.label}
@@ -407,10 +408,10 @@ export const CompanionView: React.FC = () => {
             <button
               type="button"
               onClick={() => dispatchAction({ type: 'select_chunk', focusedChunk: 'full' })}
-              className={`px-2 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+              className={`px-2 py-1 rounded-md text-[11px] font-medium border transition cursor-pointer ${
                 snapshot.focusedChunk === 'full'
-                  ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
-                  : 'bg-slate-900 text-slate-400 border-slate-800'
+                  ? 'bg-[#26262b] text-white border-white/25'
+                  : 'bg-[#121215] text-zinc-400 border-white/[0.07] hover:text-zinc-200'
               }`}
             >
               Full
@@ -420,10 +421,10 @@ export const CompanionView: React.FC = () => {
           <button
             type="button"
             onClick={() => setStepFocusMode((s) => !s)}
-            className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+            className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium border transition cursor-pointer ${
               stepFocusMode
-                ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
-                : 'bg-slate-900 text-slate-400 border-slate-800'
+                ? 'bg-[#26262b] text-white border-white/20'
+                : 'bg-[#121215] text-zinc-400 border-white/[0.07] hover:text-zinc-200'
             }`}
           >
             <Focus className="w-3 h-3" />
@@ -442,89 +443,90 @@ export const CompanionView: React.FC = () => {
 
         {/* Active LEGO Step HUD Card */}
         {currentEntry ? (
-          <div className="rounded-2xl border border-sky-400/40 bg-slate-900/90 p-3.5 space-y-2.5 shadow-xl">
+          <div className="rounded-xl border border-white/[0.1] bg-[#121215] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span
-                className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md border ${
-                  MODE_BADGE[currentEntry.chapter.mode] ?? MODE_BADGE.items
-                }`}
-              >
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-[#161619] border border-white/[0.08] text-zinc-300">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    MODE_DOT[currentEntry.chapter.mode] ?? MODE_DOT.items
+                  }`}
+                />
                 {currentEntry.chapter.modeSlotLabel}
               </span>
-              <span className="text-[11px] font-mono font-bold text-slate-300">
+              <span className="text-[11px] font-mono tabular-nums text-zinc-400">
                 Step {currentEntry.globalIndex + 1} / {currentEntry.totalSteps}
               </span>
             </div>
 
             <div>
-              <div className="text-[11px] text-slate-400 font-semibold">
-                Ch. {currentEntry.chapterIndex + 1}: {currentEntry.chapter.title}
+              <div className="text-[11px] text-zinc-500">
+                Ch. {currentEntry.chapterIndex + 1} · {currentEntry.chapter.title}
               </div>
-              <h2 className="text-base font-extrabold text-white leading-snug mt-0.5">
+              <h2 className="text-[15px] font-semibold text-white leading-snug mt-0.5">
                 {currentEntry.step.title}
               </h2>
             </div>
 
-            {/* Big Readable In-Game Control Pills */}
+            {/* Readable In-Game Control Tags */}
             <div className="flex flex-wrap gap-1.5">
               {currentEntry.step.layerTarget !== undefined && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-sky-500/20 text-sky-200 border border-sky-400/45">
-                  <Layers className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-[#18181c] text-zinc-100 border border-white/[0.1]">
+                  <Layers className="w-3 h-3 text-zinc-400" />
                   Layer {currentEntry.step.layerTarget}
                 </span>
               )}
               {currentEntry.step.pathTool && (
-                <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-amber-500/20 text-amber-200 border border-amber-400/45">
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-[#18181c] text-zinc-200 border border-white/[0.1]">
                   {PATH_TOOL_LABEL[currentEntry.step.pathTool]}
                 </span>
               )}
               {currentEntry.step.brushSize && (
-                <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-200 border border-slate-600">
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-mono text-zinc-300 bg-[#18181c] border border-white/[0.08]">
                   Tile: {currentEntry.step.brushSize}
                 </span>
               )}
               {currentEntry.step.itemSubtab && (
-                <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/45">
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#18181c] text-zinc-200 border border-white/[0.08]">
                   Items → {currentEntry.step.itemSubtab}
                 </span>
               )}
               {currentEntry.step.tileRegion && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-500/35">
-                  <Compass className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono text-zinc-200 bg-[#18181c] border border-white/[0.08]">
+                  <Compass className="w-3 h-3 text-zinc-400" />
                   ({currentEntry.step.tileRegion.x},{currentEntry.step.tileRegion.y}) ·{' '}
                   {currentEntry.step.tileRegion.w}×{currentEntry.step.tileRegion.h}
                 </span>
               )}
             </div>
 
-            <p className="text-[13px] text-slate-200 leading-relaxed">
+            <p className="text-[13px] text-zinc-300 leading-relaxed">
               {currentEntry.step.instruction}
             </p>
 
             {currentEntry.step.controlsHint && (
-              <div className="text-[11px] font-mono text-sky-300 bg-sky-950/40 border border-sky-500/25 rounded-lg px-2.5 py-1.5">
-                Controls: {currentEntry.step.controlsHint}
+              <div className="text-[11px] font-mono text-zinc-300 bg-[#161619] border border-white/[0.07] rounded-md px-2.5 py-1.5">
+                <span className="text-zinc-500">Controls:</span> {currentEntry.step.controlsHint}
               </div>
             )}
 
             {highlightedObjects.length > 0 && (
-              <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-2.5 space-y-1.5">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Items to Place in This Step ({highlightedObjects.length})
+              <div className="rounded-lg bg-[#0e0e11] border border-white/[0.07] p-2.5 space-y-1.5">
+                <div className="text-[10px] font-medium text-zinc-500">
+                  Items in this step ({highlightedObjects.length})
                 </div>
                 <div className="space-y-1">
                   {highlightedObjects.map((o) => (
                     <div
                       key={o.id}
-                      className="flex items-center justify-between gap-2 text-xs bg-slate-900/80 rounded-lg px-2.5 py-1.5"
+                      className="flex items-center justify-between gap-2 text-xs bg-[#161619] rounded-md px-2.5 py-1.5 border border-white/[0.05]"
                     >
-                      <span className="font-semibold text-slate-100 truncate">
+                      <span className="font-medium text-zinc-100 truncate">
                         {o.name}
                       </span>
-                      <span className="font-mono text-[11px] text-sky-300 shrink-0 flex items-center gap-1.5">
+                      <span className="font-mono tabular-nums text-[11px] text-zinc-300 shrink-0 flex items-center gap-1.5">
                         ({o.x},{o.y}) · L{o.layer}
                         {o.rotation !== 0 && (
-                          <span className="text-amber-300 inline-flex items-center">
+                          <span className="text-zinc-400 inline-flex items-center">
                             <RotateCw className="w-2.5 h-2.5 mr-0.5" />
                             {o.rotation}°
                           </span>
@@ -537,27 +539,27 @@ export const CompanionView: React.FC = () => {
             )}
 
             {currentEntry.step.proTip && (
-              <div className="rounded-xl bg-amber-500/10 border border-amber-400/30 px-3 py-2 text-xs text-amber-200 flex items-start gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <span>{currentEntry.step.proTip}</span>
+              <div className="rounded-lg bg-[#161619] border border-white/[0.07] px-3 py-2 text-xs text-zinc-300 flex items-start gap-2">
+                <Lightbulb className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">{currentEntry.step.proTip}</span>
               </div>
             )}
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-center text-xs text-slate-400">
-            No LEGO manual steps in this blueprint yet.
+          <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-4 text-center text-xs text-zinc-500">
+            No manual steps in this blueprint yet.
           </div>
         )}
 
         {/* Quick Secondary Drawers: Switch District, All Steps & Shopping List */}
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-[#161619] p-0.5 border border-white/[0.07]">
           <button
             type="button"
             onClick={() => setDrawerTab((t) => (t === 'districts' ? 'none' : 'districts'))}
-            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${
+            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-md text-[11px] font-medium transition cursor-pointer ${
               drawerTab === 'districts'
-                ? 'bg-amber-500/20 text-amber-200 border-amber-400/50'
-                : 'bg-slate-900/80 text-slate-300 border-slate-800'
+                ? 'bg-[#26262b] text-white shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -566,10 +568,10 @@ export const CompanionView: React.FC = () => {
           <button
             type="button"
             onClick={() => setDrawerTab((t) => (t === 'steps' ? 'none' : 'steps'))}
-            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${
+            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-md text-[11px] font-medium transition cursor-pointer ${
               drawerTab === 'steps'
-                ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
-                : 'bg-slate-900/80 text-slate-300 border-slate-800'
+                ? 'bg-[#26262b] text-white shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <ListChecks className="w-3.5 h-3.5 shrink-0" />
@@ -578,10 +580,10 @@ export const CompanionView: React.FC = () => {
           <button
             type="button"
             onClick={() => setDrawerTab((t) => (t === 'shopping' ? 'none' : 'shopping'))}
-            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${
+            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-md text-[11px] font-medium transition cursor-pointer ${
               drawerTab === 'shopping'
-                ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50'
-                : 'bg-slate-900/80 text-slate-300 border-slate-800'
+                ? 'bg-[#26262b] text-white shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <Package className="w-3.5 h-3.5 shrink-0" />
@@ -590,13 +592,13 @@ export const CompanionView: React.FC = () => {
         </div>
 
         {drawerTab === 'districts' && (
-          <div className="rounded-xl border border-amber-400/35 bg-slate-900/90 p-2.5 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300 px-1">
-              Switch Active District Live (Syncs MacBook + Phone)
+          <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-2.5 space-y-1.5">
+            <div className="text-[11px] font-medium text-zinc-400 px-1">
+              Switch active district live
             </div>
             {(snapshot.availableDistricts ?? []).length === 0 ? (
-              <div className="text-xs text-slate-400 px-1 py-2">
-                Open your MacBook Studio to sync all built districts here.
+              <div className="text-xs text-zinc-500 px-1 py-2">
+                Open your Desktop Studio to sync all built districts here.
               </div>
             ) : (
               (snapshot.availableDistricts ?? []).map((dist) => {
@@ -613,25 +615,25 @@ export const CompanionView: React.FC = () => {
                       }
                       setDrawerTab('none');
                     }}
-                    className={`w-full text-left rounded-lg border px-2.5 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition ${
+                    className={`w-full text-left rounded-md border px-2.5 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition ${
                       isActive
-                        ? 'bg-sky-500/20 border-sky-400/60 text-white'
-                        : 'bg-slate-950/65 border-slate-800 hover:border-slate-600 text-slate-200'
+                        ? 'bg-[#1c1c21] border-white/25 text-white'
+                        : 'bg-[#161619] border-white/[0.06] hover:border-white/[0.14] text-zinc-200'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: dist.accentHex }}
                       />
                       <div className="min-w-0">
-                        <div className="font-bold truncate">{dist.name}</div>
-                        <div className="text-[10px] font-mono text-slate-400 truncate">
+                        <div className="font-medium truncate">{dist.name}</div>
+                        <div className="text-[10px] font-mono text-zinc-500 truncate">
                           {dist.regionLabel}
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono shrink-0 px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="text-[10px] font-mono tabular-nums shrink-0 px-2 py-0.5 rounded bg-white/[0.06] text-zinc-300">
                       {isSwitching
                         ? 'Loading…'
                         : isActive
@@ -646,7 +648,7 @@ export const CompanionView: React.FC = () => {
         )}
 
         {drawerTab === 'steps' && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/85 p-2.5 space-y-1.5">
+          <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-2.5 space-y-1">
             {flatSteps.map((entry) => {
               const done = completedSet.has(entry.step.id);
               const active = currentEntry?.step.id === entry.step.id;
@@ -658,18 +660,18 @@ export const CompanionView: React.FC = () => {
                     dispatchAction({ type: 'select_step', stepId: entry.step.id });
                     setDrawerTab('none');
                   }}
-                  className={`w-full text-left rounded-lg border px-2.5 py-2 flex items-center gap-2 text-xs cursor-pointer ${
+                  className={`w-full text-left rounded-md border px-2.5 py-2 flex items-center gap-2 text-xs transition cursor-pointer ${
                     active
-                      ? 'bg-sky-500/20 border-sky-400/60 text-white'
+                      ? 'bg-[#1c1c21] border-white/25 text-white'
                       : done
-                        ? 'bg-emerald-950/25 border-emerald-500/25 text-slate-400 line-through'
-                        : 'bg-slate-950/60 border-slate-800 text-slate-200'
+                        ? 'bg-[#121215] border-white/[0.05] text-zinc-500 line-through'
+                        : 'bg-[#161619] border-white/[0.06] text-zinc-200 hover:border-white/[0.12]'
                   }`}
                 >
-                  <span className="font-mono text-[10px] text-slate-400 w-5 shrink-0">
+                  <span className="font-mono tabular-nums text-[10px] text-zinc-500 w-5 shrink-0">
                     #{entry.globalIndex + 1}
                   </span>
-                  <span className="flex-1 truncate font-semibold">{entry.step.title}</span>
+                  <span className="flex-1 truncate font-medium">{entry.step.title}</span>
                   {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
                 </button>
               );
@@ -678,54 +680,54 @@ export const CompanionView: React.FC = () => {
         )}
 
         {drawerTab === 'shopping' && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/85 p-3 space-y-2.5">
+          <div className="rounded-lg border border-white/[0.08] bg-[#121215] p-3 space-y-2.5">
             {snapshot.planetShopping && (
-              <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-950/80 p-1 border border-slate-800">
+              <div className="grid grid-cols-2 gap-0.5 rounded-lg bg-[#0e0e11] p-0.5 border border-white/[0.07]">
                 <button
                   type="button"
                   onClick={() => setShoppingScope('district')}
-                  className={`py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                  className={`py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
                     shoppingScope === 'district'
-                      ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                      : 'text-slate-400'
+                      ? 'bg-[#26262b] text-white'
+                      : 'text-zinc-400'
                   }`}
                 >
-                  This District
+                  This district
                 </button>
                 <button
                   type="button"
                   onClick={() => setShoppingScope('planet')}
-                  className={`py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                  className={`py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
                     shoppingScope === 'planet'
-                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
-                      : 'text-slate-400'
+                      ? 'bg-[#26262b] text-white'
+                      : 'text-zinc-400'
                   }`}
                 >
-                  Whole Planet ({snapshot.planetShopping.builtCount}/{snapshot.planetShopping.totalDistricts})
+                  Whole planet ({snapshot.planetShopping.builtCount}/{snapshot.planetShopping.totalDistricts})
                 </button>
               </div>
             )}
 
             {shoppingScope === 'planet' && snapshot.planetShopping ? (
               <>
-                <div className="text-[11px] text-slate-300 flex items-center justify-between">
-                  <span className="font-bold text-emerald-300">
+                <div className="text-[11px] text-zinc-300 flex items-center justify-between">
+                  <span className="font-medium text-zinc-100">
                     {snapshot.planetShopping.planetName}
                   </span>
-                  <span className="font-mono text-amber-300">
+                  <span className="font-mono tabular-nums text-zinc-400">
                     Houses: {snapshot.planetShopping.totalNeighbors}/{snapshot.planetShopping.maxNeighbors}
                   </span>
                 </div>
                 {snapshot.planetShopping.craftingMaterials.length > 0 && (
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">
-                      Planet-Wide Crafting Totals
+                    <div className="text-[10px] font-medium text-zinc-500 mb-1.5">
+                      Planet-wide crafting totals
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {snapshot.planetShopping.craftingMaterials.map((m) => (
                         <span
                           key={m.material}
-                          className="px-2 py-1 rounded-lg text-xs font-mono bg-amber-500/15 text-amber-200 border border-amber-400/35"
+                          className="px-2 py-1 rounded-md text-xs font-mono bg-[#161619] text-zinc-200 border border-white/[0.08]"
                         >
                           {m.count}× {m.material}
                         </span>
@@ -734,20 +736,20 @@ export const CompanionView: React.FC = () => {
                   </div>
                 )}
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                    Master Planet Items ({snapshot.planetShopping.items.length} unique)
+                  <div className="text-[10px] font-medium text-zinc-500 mb-1.5">
+                    Master planet items ({snapshot.planetShopping.items.length})
                   </div>
                   <div className="space-y-1 max-h-56 overflow-y-auto">
                     {snapshot.planetShopping.items.map((item) => (
                       <div
                         key={item.catalogId}
-                        className="flex items-center justify-between gap-2 text-xs bg-slate-950/70 rounded-lg px-2.5 py-1.5"
+                        className="flex items-center justify-between gap-2 text-xs bg-[#161619] rounded-md px-2.5 py-1.5 border border-white/[0.05]"
                       >
-                        <span className="text-slate-200 truncate">
-                          <strong className="text-emerald-300 font-mono mr-1.5">{item.count}×</strong>
+                        <span className="text-zinc-200 truncate">
+                          <strong className="text-zinc-400 font-mono mr-1.5">{item.count}×</strong>
                           {item.name}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                        <span className="text-[10px] font-mono text-zinc-500 shrink-0">
                           {item.subtab}
                         </span>
                       </div>
@@ -759,14 +761,14 @@ export const CompanionView: React.FC = () => {
               <>
                 {validation.craftingMaterials.length > 0 && (
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">
-                      Crafting Materials Needed
+                    <div className="text-[10px] font-medium text-zinc-500 mb-1.5">
+                      Crafting materials needed
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {validation.craftingMaterials.map((m) => (
                         <span
                           key={m.material}
-                          className="px-2 py-1 rounded-lg text-xs font-mono bg-amber-500/15 text-amber-200 border border-amber-400/35"
+                          className="px-2 py-1 rounded-md text-xs font-mono bg-[#161619] text-zinc-200 border border-white/[0.08]"
                         >
                           {m.count}× {m.material}
                         </span>
@@ -775,20 +777,20 @@ export const CompanionView: React.FC = () => {
                   </div>
                 )}
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                    District Item Checklist
+                  <div className="text-[10px] font-medium text-zinc-500 mb-1.5">
+                    District item checklist
                   </div>
                   <div className="space-y-1 max-h-56 overflow-y-auto">
                     {validation.shoppingList.map((item) => (
                       <div
                         key={item.catalogId}
-                        className="flex items-center justify-between gap-2 text-xs bg-slate-950/70 rounded-lg px-2.5 py-1.5"
+                        className="flex items-center justify-between gap-2 text-xs bg-[#161619] rounded-md px-2.5 py-1.5 border border-white/[0.05]"
                       >
-                        <span className="text-slate-200 truncate">
-                          <strong className="text-sky-300 font-mono mr-1.5">{item.count}×</strong>
+                        <span className="text-zinc-200 truncate">
+                          <strong className="text-zinc-400 font-mono mr-1.5">{item.count}×</strong>
                           {item.name}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                        <span className="text-[10px] font-mono text-zinc-500 shrink-0">
                           {item.subtab}
                         </span>
                       </div>
@@ -800,19 +802,19 @@ export const CompanionView: React.FC = () => {
           </div>
         )}
 
-        <div className="text-center text-[10px] text-slate-500 pb-2">
-          PC Shortcuts: ← / → change step · Space mark done & advance · Zero game interaction
+        <div className="text-center text-[10px] text-zinc-600 pb-2">
+          PC shortcuts: ← / → change step · Space mark done &amp; advance · Zero game interaction
         </div>
       </main>
 
       {/* Sticky Thumb-Friendly Bottom Action Bar (iPhone & PC Side HUD) */}
-      <footer className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-800 bg-[#090f20]/96 backdrop-blur-md px-3 py-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))]">
+      <footer className="fixed bottom-0 inset-x-0 z-30 border-t border-white/[0.08] bg-[#0e0e11]/95 backdrop-blur-md px-3 py-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))]">
         <div className="max-w-lg mx-auto grid grid-cols-[auto_1fr_auto] gap-2">
           <button
             type="button"
             disabled={!currentEntry || currentEntry.globalIndex === 0}
             onClick={() => dispatchAction({ type: 'step_delta', delta: -1 })}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 disabled:opacity-35 flex items-center gap-1 text-xs font-bold cursor-pointer"
+            className="px-3.5 py-2.5 rounded-lg bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] disabled:opacity-35 flex items-center gap-1 text-xs font-medium transition cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             Prev
@@ -829,10 +831,10 @@ export const CompanionView: React.FC = () => {
                 autoAdvance: !isCurrentDone,
               })
             }
-            className={`py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-lg ${
+            className={`py-2.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               isCurrentDone
-                ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/50'
-                : 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-500/20'
+                ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-500/35'
+                : 'bg-white hover:bg-zinc-200 text-zinc-950'
             }`}
           >
             <Check className="w-4 h-4" />
@@ -843,7 +845,7 @@ export const CompanionView: React.FC = () => {
             type="button"
             disabled={!currentEntry || currentEntry.globalIndex >= currentEntry.totalSteps - 1}
             onClick={() => dispatchAction({ type: 'step_delta', delta: 1 })}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 disabled:opacity-35 flex items-center gap-1 text-xs font-bold cursor-pointer"
+            className="px-3.5 py-2.5 rounded-lg bg-[#161619] hover:bg-[#1f1f24] text-zinc-200 border border-white/[0.08] disabled:opacity-35 flex items-center gap-1 text-xs font-medium transition cursor-pointer"
           >
             Next
             <ChevronRight className="w-4 h-4" />
