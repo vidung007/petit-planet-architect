@@ -91,7 +91,7 @@ export const CompanionModal: React.FC<CompanionModalProps> = ({
   };
 
   const handlePopOutHud = () => {
-    const url = `${window.location.origin}/?companion=1&hud=1`;
+    const url = `${window.location.origin}/companion?hud=1`;
     window.open(url, 'petit-planet-companion-hud', 'width=440,height=840,noopener');
   };
 

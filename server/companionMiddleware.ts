@@ -115,13 +115,19 @@ export function petitPlanetCompanionPlugin(): Plugin {
       server.httpServer?.on('close', () => clearInterval(heartbeat));
 
       server.middlewares.use(async (req, res, next) => {
-        if (!req.url?.startsWith('/api/companion/')) {
+        if (!req.url) {
           next();
           return;
         }
 
         const parsedUrl = new URL(req.url, 'http://localhost');
-        const pathname = parsedUrl.pathname;
+        // Accept both /api/companion/* and /companion/api/companion/* so passing
+        // http://<ip>:5173/companion works even from already-copied overlay scripts!
+        const pathname = parsedUrl.pathname.replace(/^\/companion(?=\/api\/companion\/)/i, '');
+        if (!pathname.startsWith('/api/companion/')) {
+          next();
+          return;
+        }
 
         try {
           if (pathname === '/api/companion/info' && req.method === 'GET') {
@@ -135,8 +141,8 @@ export function petitPlanetCompanionPlugin(): Plugin {
                 ? requestedIp
                 : interfaces[0]?.address) ?? '127.0.0.1';
 
-            const companionUrl = `http://${selectedIp}:${port}/?companion=1`;
-            const hudUrl = `http://${selectedIp}:${port}/?companion=1&hud=1`;
+            const companionUrl = `http://${selectedIp}:${port}/companion`;
+            const hudUrl = `http://${selectedIp}:${port}/companion?hud=1`;
             const qrSvg = await QRCode.toString(companionUrl, {
               type: 'svg',
               margin: 2,

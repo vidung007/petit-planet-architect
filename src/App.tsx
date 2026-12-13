@@ -115,6 +115,8 @@ const TIER_PILL: Record<BlueprintPlan['progressionTier'], { label: string; cls: 
 
 export function App() {
   const isCompanionMode = useMemo(() => {
+    const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    if (path === '/companion' || path.endsWith('/companion')) return true;
     const params = new URLSearchParams(window.location.search);
     return params.get('companion') === '1' || params.get('companion') === 'true';
   }, []);

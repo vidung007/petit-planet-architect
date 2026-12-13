@@ -22,6 +22,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -124,7 +125,14 @@ class CompanionStreamBridge(QObject):
 
     def __init__(self, base_url: str):
         super().__init__()
-        self.base_url = base_url.rstrip("/")
+        raw = base_url.strip()
+        if raw and "://" not in raw:
+            raw = f"http://{raw}"
+        parsed = urllib.parse.urlsplit(raw)
+        if parsed.scheme and parsed.netloc:
+            self.base_url = f"{parsed.scheme}://{parsed.netloc}"
+        else:
+            self.base_url = raw.rstrip("/")
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run_loop, daemon=True)
 
